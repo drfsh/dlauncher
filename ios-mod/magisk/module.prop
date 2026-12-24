@@ -1,0 +1,6 @@
+id=poco_launcher_ios_motion
+name=POCO Launcher iOS Motion
+version=v1.0
+versionCode=1
+author=dlauncher
+description=iOS (SpringBoard) springs, home-screen zoom, folder zoom, icon press and rubber band for POCO Launcher 5.39.31. Live tuning: settings put global ios_* (see README).

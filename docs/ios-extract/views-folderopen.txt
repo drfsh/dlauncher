@@ -1,0 +1,516 @@
+
+######## WINDOW _SBWallpaperSecureWindow level=-3.0
+_SBWallpaperSecureWindow frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] layer=UIWindowLayer bg=rgba(0.000,1.000)
+ UIView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] bg=rgba(0.469,0.674,0.807,1.000)
+  UIView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+   UIView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] bg=rgba(0.000,0.000)
+    UIView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+     UIView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+      PBUISnapshotReplicaView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+       UIImageView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] contents
+      UIView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+       _UIScenePresentationView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+        _UISceneLayerHostContainerView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+         _UITouchPassthroughView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+          _UIContextLayerHostView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] layer=CALayerHost
+       UIView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+        PBUIPosterSceneLayerHostView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+         _UIScenePresentationView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+          _UISceneLayerHostContainerView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+           _UITouchPassthroughView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+            _UIContextLayerHostView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] layer=CALayerHost
+       UIView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+        PBUIPosterSceneLayerHostView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+       UIView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+        PBUIPosterFloatingView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+         _UIScenePresentationView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+          _UISceneLayerHostContainerView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+           _UITouchPassthroughView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+            _UIContextLayerHostView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] layer=CALayerHost
+       PBUIPosterFloatingLayerReplica frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+        _UIPortalView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] layer=CAPortalLayer
+     UIView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+      PBUISnapshotReplicaView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+       UIImageView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] contents
+      UIView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+       BSUIOrientationTransformWrapperView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+        _BSUIOrientationTransformedContentView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] layer=_UIDirectionalRotationLayer
+       PBUIEffectTrackingReplicaView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+        PBUISnapshotReplicaView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] HIDDEN
+        PBUIPortalReplicaEffectView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+         _UIPortalView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] layer=CAPortalLayer
+         _UIBackdropView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] layer=_UIBackdropViewLayer
+      _PBUIDimmingView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] alpha=0.000 layer=CABackdropLayer opacity=0.000 scale=1 marginWidth=0 zoom=0 enabled=1 captureOnly=0
+ UIView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] bg=rgba(0.000,0.000)
+
+######## WINDOW SBHomeScreenWindow level=-2.0
+SBHomeScreenWindow frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] layer=UIWindowLayer
+ SBHSearchPillView frame=[-39.0,-15.0 78.0x30.0] win=[-39.0,-15.0 78.0x30.0] alpha=0.000 corner=15.00(continuous) opacity=0.000
+ SBHomeScreenView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+  SBFStatusBarLegibilityView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+   SBStatusBarLegibilityGradientView frame=[0.0,0.0 402.0x100.0] win=[0.0,0.0 402.0x100.0] layer=CAGradientLayer comp=darkenSourceOver
+  SBIconContentView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+   SBFolderContainerView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+    SBRootFolderView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+     UIView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+      SBIconScrollView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] anims=<_UIParallaxMotionEffect: 0x11905e580>
+       _SBRootFolderLayoutWrapperView frame=[0.0,0.0 402.0x874.0] win=[-402.0,0.0 402.0x874.0] HIDDEN
+       _SBRootFolderLayoutWrapperView frame=[1608.0,0.0 402.0x874.0] win=[1206.0,0.0 402.0x874.0]
+        SBFFocusIsolationView frame=[0.0,0.0 402.0x874.0] win=[1206.0,0.0 402.0x874.0]
+         UIView frame=[0.0,0.0 402.0x874.0] win=[1206.0,0.0 402.0x874.0]
+          UIView frame=[0.0,0.0 402.0x874.0] win=[1206.0,0.0 402.0x874.0]
+           UIView frame=[0.0,0.0 402.0x874.0] win=[1206.0,0.0 402.0x874.0]
+            ~CABackdropLayer frame=[0.0,0.0 402.0x172.0] HIDDEN scale=1 groupName=<SBFolderContainerView:0x1182dc540>:destOut marginWidth=0 zoom=0 enabled=1 captureOnly=1 anims=SBLibrarySearchMatchMoveAnimation
+            ~CAGradientLayer frame=[0.0,0.0 402.0x172.0] HIDDEN comp=destOut anims=SBLibrarySearchMatchMoveAnimation
+            ~CABackdropLayer frame=[0.0,0.0 402.0x172.0] HIDDEN comp=destOver scale=1 groupName=<SBFolderContainerView:0x1182dc540>:destOut marginWidth=0 zoom=0 enabled=1 captureOnly=0 anims=SBLibrarySearchMatchMoveAnimation
+            SBFolderContainerView frame=[0.0,0.0 402.0x874.0] win=[1206.0,0.0 402.0x874.0]
+             SBHLibraryPodFolderView frame=[0.0,0.0 402.0x874.0] win=[1206.0,0.0 402.0x874.0]
+              UIView frame=[0.0,0.0 402.0x874.0] win=[1206.0,0.0 402.0x874.0]
+               BSUIScrollView frame=[0.0,0.0 402.0x874.0] win=[1206.0,0.0 402.0x874.0]
+                _SBHLibraryPodIconListView frame=[0.0,0.0 402.0x192.3] win=[1206.0,0.0 402.0x192.3]
+                 _SBHLibraryPodIconView frame=[26.3,8.0 164.3x178.3] win=[1232.3,8.0 164.3x178.3]
+                  SBHTouchPassThroughView frame=[0.0,0.0 164.3x178.3] win=[1232.3,8.0 164.3x178.3]
+                   SBHTouchPassThroughView frame=[0.0,0.0 164.3x164.3] win=[1232.3,8.0 164.3x164.3]
+                    UIView frame=[0.0,0.0 164.3x164.3] win=[1232.3,8.0 164.3x164.3] corner=27.94(continuous)
+                     SBHLibraryCategoryPodIconListView frame=[0.0,0.0 164.3x164.3] win=[1232.3,8.0 164.3x164.3]
+                   SBIconPLKLegibilityView frame=[57.3,167.3 49.0x19.7] win=[1289.7,175.3 49.0x19.7]
+                    _PLKLegibilityContainerView frame=[0.0,0.0 49.0x19.7] win=[1289.7,175.3 49.0x19.7] layer=_PLKDontAllowGroupOpacityOrGroupBlendingLayer
+                     _PFTImageView frame=[-16.6,-18.6 83.0x55.7] win=[1273.1,156.7 83.0x55.7] filters={vibrantColorMatrix/vibrantColorMatrix inputColorMatrix={length = 80, bytes = 0x21b0d23f 759398bf 8fc2f5bd 00000000 ... cdccccbe 00000000 }} contents
+                     _PFTImageView frame=[0.0,0.0 49.0x19.7] win=[1289.7,175.3 49.0x19.7] filters={multiplyColor/multiplyColor inputColor=rgba(1.000,1.000)} contents
+                 _SBHLibraryPodIconView frame=[211.3,8.0 164.3x178.3] win=[1417.3,8.0 164.3x178.3]
+                  SBHTouchPassThroughView frame=[0.0,0.0 164.3x178.3] win=[1417.3,8.0 164.3x178.3]
+                   SBHTouchPassThroughView frame=[0.0,0.0 164.3x164.3] win=[1417.3,8.0 164.3x164.3]
+                    UIView frame=[0.0,0.0 164.3x164.3] win=[1417.3,8.0 164.3x164.3] corner=27.94(continuous)
+                     SBHLibraryCategoryPodIconListView frame=[0.0,0.0 164.3x164.3] win=[1417.3,8.0 164.3x164.3]
+                   SBIconPLKLegibilityView frame=[46.7,167.3 70.7x19.7] win=[1464.0,175.3 70.7x19.7]
+                    _PLKLegibilityContainerView frame=[0.0,0.0 70.7x19.7] win=[1464.0,175.3 70.7x19.7] layer=_PLKDontAllowGroupOpacityOrGroupBlendingLayer
+                     _PFTImageView frame=[-16.6,-18.6 104.7x55.7] win=[1447.4,156.7 104.7x55.7] filters={vibrantColorMatrix/vibrantColorMatrix inputColorMatrix={length = 80, bytes = 0x21b0d23f 759398bf 8fc2f5bd 00000000 ... cdccccbe 00000000 }} contents
+                     _PFTImageView frame=[0.0,0.0 70.7x19.7] win=[1464.0,175.3 70.7x19.7] filters={multiplyColor/multiplyColor inputColor=rgba(1.000,1.000)} contents
+                _UIScrollViewScrollIndicator frame=[-45.7,868.0 36.0x3.0] win=[1160.3,868.0 36.0x3.0] alpha=0.000 opacity=0.000
+                 UIView frame=[0.0,0.0 36.0x3.0] win=[1160.3,868.0 36.0x3.0] corner=1.50(continuous) bg=rgba(0.000,0.350)
+          SBHSearchBar frame=[0.0,0.0 402.0x162.0] win=[1206.0,0.0 402.0x162.0] text=""
+           SBFFeatherBlurView frame=[0.0,0.0 402.0x162.0] win=[1206.0,0.0 402.0x162.0] HIDDEN anims=SBHSearchBarMatchMoveAnimation
+           UIButton frame=[471.0,97.3 53.0x33.3] win=[1677.0,97.3 53.0x33.3] alpha=0.000 opacity=0.000 font=.SFUI-Regular/17.00
+            UIButtonLabel frame=[0.0,6.0 53.0x21.0] win=[1677.0,103.3 53.0x21.0] layer=_UILabelLayer contents font=.SFUI-Regular/17.00 text="Cancel" color=rgba(1.000,1.000)
+           SBHSearchTextField frame=[26.0,90.0 350.0x48.0] win=[1232.0,90.0 350.0x48.0] corner=24.00(continuous) font=.SFUI-Regular/20.00 text=""
+            _UITouchPassthroughView frame=[0.0,0.0 8.0x24.0] win=[1232.0,90.0 8.0x24.0]
+            UIImageView frame=[107.3,13.0 22.0x22.0] win=[1339.3,103.0 22.0x22.0] contents
+            UISearchBarTextFieldLabel frame=[137.3,12.0 101.7x24.0] win=[1369.3,102.0 101.7x24.0] layer=_UILabelLayer contents font=.SFUI-Regular/20.00 text="App Library" color=rgba(1.000,1.000)
+            _UITextLayoutCanvasView frame=[124.3,12.0 101.7x24.0] win=[1356.3,102.0 101.7x24.0]
+             _UITextLayoutFragmentView frame=[0.0,0.0 0.0x21.0] win=[1356.3,102.0 0.0x21.0]
+         SBBarSwipeAffordanceView frame=[0.0,0.0 402.0x874.0] win=[1206.0,0.0 402.0x874.0]
+          SBHomeGrabberView frame=[0.0,0.0 402.0x874.0] win=[1206.0,0.0 402.0x874.0] HIDDEN
+       SBSearchScrollView frame=[402.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] HIDDEN
+       SBIconListView frame=[402.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+        SBIconView frame=[215.7,391.0 64.0x78.0] win=[215.7,391.0 64.0x78.0]
+         SBHTouchPassThroughView frame=[0.0,0.0 64.0x78.0] win=[215.7,391.0 64.0x78.0]
+          SBHTouchPassThroughView frame=[0.0,0.0 64.0x64.0] win=[215.7,391.0 64.0x64.0]
+           SBFolderIconImageView frame=[0.0,0.0 64.0x64.0] win=[215.7,391.0 64.0x64.0] alpha=0.000 corner=16.64(continuous) opacity=0.000
+            UIView frame=[0.0,0.0 64.0x64.0] win=[215.7,391.0 64.0x64.0] corner=16.64(continuous)
+             _SBIconGridLiveWrapperView frame=[9.7,9.7 45.0x45.0] win=[225.3,400.7 45.0x45.0]
+              SBHIconMiniGridView frame=[0.0,0.0 45.0x45.0] win=[225.3,400.7 45.0x45.0]
+               SBHIconLayerView frame=[0.0,0.0 13.0x13.0] win=[225.3,400.7 13.0x13.0] corner=3.38(continuous)
+                ~CALayer frame=[0.0,0.0 13.0x13.0] corner=3.38(continuous) contents
+             _SBIconGridLiveWrapperView frame=[96.2,32.2 0.0x0.0] win=[311.8,423.2 0.0x0.0]
+          SBIconPLKLegibilityView frame=[-18.7,64.0 101.0x26.0] win=[197.0,455.0 101.0x26.0]
+           _PLKLegibilityContainerView frame=[0.0,0.0 101.0x26.0] win=[197.0,455.0 101.0x26.0] layer=_PLKDontAllowGroupOpacityOrGroupBlendingLayer
+            _PFTImageView frame=[-16.8,-18.8 135.0x62.0] win=[180.2,436.2 135.0x62.0] filters={vibrantColorMatrix/vibrantColorMatrix inputColorMatrix={length = 80, bytes = 0x21b0d23f 759398bf 8fc2f5bd 00000000 ... cdccccbe 00000000 }} contents
+            _PFTImageView frame=[0.0,0.0 101.0x26.0] win=[197.0,455.0 101.0x26.0] filters={multiplyColor/multiplyColor inputColor=rgba(1.000,1.000)} contents
+        SBIconView frame=[26.3,90.0 164.3x178.3] win=[26.3,90.0 164.3x178.3]
+         SBHTouchPassThroughView frame=[0.0,0.0 164.3x178.3] win=[26.3,90.0 164.3x178.3]
+          SBHTouchPassThroughView frame=[0.0,0.0 164.3x164.3] win=[26.3,90.0 164.3x164.3]
+           UIView frame=[0.0,0.0 164.3x164.3] win=[26.3,90.0 164.3x164.3] corner=27.94(continuous)
+            UIView frame=[0.0,0.0 164.3x164.3] win=[26.3,90.0 164.3x164.3] corner=27.94(continuous)
+             SBHWidgetStackScrollView frame=[0.0,0.0 164.3x164.3] win=[26.3,90.0 164.3x164.3]
+              _UIScrollViewScrollIndicator frame=[3.0,322.7 155.3x3.0] win=[29.3,248.3 155.3x3.0] alpha=0.000 opacity=0.000
+               UIView frame=[0.0,0.0 155.3x3.0] win=[29.3,248.3 155.3x3.0] corner=1.50(continuous) bg=rgba(0.000,0.350)
+              SBHWidgetContainerView frame=[0.0,164.3 164.3x164.3] win=[26.3,90.0 164.3x164.3] corner=27.94(continuous)
+               UIView frame=[0.0,0.0 164.3x164.3] win=[26.3,90.0 164.3x164.3]
+                CHUISWidgetHostViewControllerView frame=[0.0,0.0 164.3x164.3] win=[26.3,90.0 164.3x164.3]
+                 UIVisualEffectView frame=[0.0,0.0 164.3x164.3] win=[26.3,90.0 164.3x164.3] corner=27.94(continuous) bg=rgba(1.000,1.000)
+                 BSUIVibrancyEffectView frame=[0.0,0.0 164.3x164.3] win=[26.3,90.0 164.3x164.3]
+                  UIView frame=[0.0,0.0 164.3x164.3] win=[26.3,90.0 164.3x164.3]
+                   _UIScenePresentationView frame=[0.0,0.0 164.3x164.3] win=[26.3,90.0 164.3x164.3] alpha=0.000 corner=27.94(continuous) opacity=0.000
+                    _UISceneLayerHostContainerView frame=[0.0,0.0 164.3x164.3] win=[26.3,90.0 164.3x164.3]
+                     _UITouchPassthroughView frame=[0.0,0.0 164.3x164.3] win=[26.3,90.0 164.3x164.3]
+                   UIView frame=[0.0,0.0 164.3x164.3] win=[26.3,90.0 164.3x164.3] HIDDEN alpha=0.000 corner=27.94(continuous) opacity=0.000
+                   CHUISLiveSnapshotView frame=[0.0,0.0 164.3x164.3] win=[26.3,90.0 164.3x164.3] corner=27.94(continuous)
+                    _UISceneSnapshotPresentationView frame=[0.0,0.0 164.3x164.3] win=[26.3,90.0 164.3x164.3] contents
+                 ChronoUIServices.CHUISSolariumEffectView frame=[0.0,0.0 164.3x164.3] win=[26.3,90.0 164.3x164.3] corner=27.94(continuous)
+                  _TtGC7SwiftUI14_UIHostingViewVS_7AnyView_ frame=[0.0,0.0 164.3x164.3] win=[26.3,90.0 164.3x164.3]
+                   ~SwiftUI.SDFLayer frame=[0.0,0.0 164.3x164.3]
+                    ~CALayer frame=[0.0,0.0 164.3x164.3]
+                     ~CASDFLayer frame=[0.0,0.0 164.3x164.3] name=@1 filters={vibrantColorMatrix/vibrantColorMatrix inputColorMatrix={length = 80, bytes = 0xd781733f e02d00bf 16d94ebd 00000000 ... 0000803f 00000000 }}
+                      ~CALayer frame=[0.0,0.0 0.0x0.0]
+                       ~CASDFElementLayer frame=[0.0,0.0 164.3x164.3] corner=27.94(continuous)
+            UIPageControl frame=[162.4,69.9 16.7x24.5] win=[188.7,159.9 16.7x24.5] HIDDEN xf=AT(a=0.6500 b=0.0000 c=0.0000 d=0.6500 tx=0.00 ty=0.00) t3d=T3D(sx=0.6500 sy=0.6500 tx=0.00 ty=0.00 tz=0.00 m12=0.0000 m34=0.00000)
+          SBIconPLKLegibilityView frame=[58.3,167.3 47.3x19.7] win=[84.7,257.3 47.3x19.7]
+           _PLKLegibilityContainerView frame=[0.0,0.0 47.3x19.7] win=[84.7,257.3 47.3x19.7] layer=_PLKDontAllowGroupOpacityOrGroupBlendingLayer
+            _PFTImageView frame=[-16.9,-18.6 81.7x55.7] win=[67.7,238.7 81.7x55.7] filters={vibrantColorMatrix/vibrantColorMatrix inputColorMatrix={length = 80, bytes = 0x21b0d23f 759398bf 8fc2f5bd 00000000 ... cdccccbe 00000000 }} contents
+            _PFTImageView frame=[0.0,0.0 47.3x19.7] win=[84.7,257.3 47.3x19.7] filters={multiplyColor/multiplyColor inputColor=rgba(1.000,1.000)} contents
+        SBIconView frame=[30.3,391.0 64.0x78.0] win=[30.3,391.0 64.0x78.0]
+         SBHTouchPassThroughView frame=[0.0,0.0 64.0x78.0] win=[30.3,391.0 64.0x78.0]
+          SBHTouchPassThroughView frame=[0.0,0.0 64.0x64.0] win=[30.3,391.0 64.0x64.0]
+           SBIconImageView frame=[0.0,0.0 64.0x64.0] win=[30.3,391.0 64.0x64.0]
+            SBHIconLayerView frame=[0.0,0.0 64.0x64.0] win=[30.3,391.0 64.0x64.0] corner=16.64(continuous)
+             ~ICRIconLayer frame=[0.0,0.0 64.0x64.0] corner=16.64(continuous)
+              ~_TtC13IconRenderingP33_53BCAF12E31277885D005F995820486A21ICRIconRenderingLayer frame=[0.0,0.0 64.0x64.0]
+               ~RBSurfaceContentsLayer frame=[0.0,0.0 0.0x0.0] contents
+          SBIconPLKLegibilityView frame=[8.0,67.0 47.3x19.7] win=[38.3,458.0 47.3x19.7]
+           _PLKLegibilityContainerView frame=[0.0,0.0 47.3x19.7] win=[38.3,458.0 47.3x19.7] layer=_PLKDontAllowGroupOpacityOrGroupBlendingLayer
+            _PFTImageView frame=[-16.9,-18.6 81.7x55.7] win=[21.4,439.4 81.7x55.7] filters={vibrantColorMatrix/vibrantColorMatrix inputColorMatrix={length = 80, bytes = 0x21b0d23f 759398bf 8fc2f5bd 00000000 ... cdccccbe 00000000 }} contents
+            _PFTImageView frame=[0.0,0.0 47.3x19.7] win=[38.3,458.0 47.3x19.7] filters={multiplyColor/multiplyColor inputColor=rgba(1.000,1.000)} contents
+        SBIconView frame=[122.7,391.0 64.0x78.0] win=[122.7,391.0 64.0x78.0]
+         SBHTouchPassThroughView frame=[0.0,0.0 64.0x78.0] win=[122.7,391.0 64.0x78.0]
+          SBHTouchPassThroughView frame=[0.0,0.0 64.0x64.0] win=[122.7,391.0 64.0x64.0]
+           SBIconImageView frame=[0.0,0.0 64.0x64.0] win=[122.7,391.0 64.0x64.0]
+            SBHIconLayerView frame=[0.0,0.0 64.0x64.0] win=[122.7,391.0 64.0x64.0] corner=16.64(continuous)
+             ~ICRIconLayer frame=[0.0,0.0 64.0x64.0] corner=16.64(continuous)
+              ~_TtC13IconRenderingP33_53BCAF12E31277885D005F995820486A21ICRIconRenderingLayer frame=[0.0,0.0 64.0x64.0]
+               ~RBSurfaceContentsLayer frame=[0.0,0.0 0.0x0.0] contents
+          SBIconPLKLegibilityView frame=[4.7,67.0 54.0x19.7] win=[127.3,458.0 54.0x19.7]
+           _PLKLegibilityContainerView frame=[0.0,0.0 54.0x19.7] win=[127.3,458.0 54.0x19.7] layer=_PLKDontAllowGroupOpacityOrGroupBlendingLayer
+            _PFTImageView frame=[-16.6,-18.6 88.0x55.7] win=[110.7,439.4 88.0x55.7] filters={vibrantColorMatrix/vibrantColorMatrix inputColorMatrix={length = 80, bytes = 0x21b0d23f 759398bf 8fc2f5bd 00000000 ... cdccccbe 00000000 }} contents
+            _PFTImageView frame=[0.0,0.0 54.0x19.7] win=[127.3,458.0 54.0x19.7] filters={multiplyColor/multiplyColor inputColor=rgba(1.000,1.000)} contents
+        SBIconView frame=[308.0,290.7 64.0x78.0] win=[308.0,290.7 64.0x78.0]
+         SBHTouchPassThroughView frame=[0.0,0.0 64.0x78.0] win=[308.0,290.7 64.0x78.0]
+          SBHTouchPassThroughView frame=[0.0,0.0 64.0x64.0] win=[308.0,290.7 64.0x64.0]
+           SBIconImageView frame=[0.0,0.0 64.0x64.0] win=[308.0,290.7 64.0x64.0]
+            SBHIconLayerView frame=[0.0,0.0 64.0x64.0] win=[308.0,290.7 64.0x64.0] corner=16.64(continuous)
+             ~ICRIconLayer frame=[0.0,0.0 64.0x64.0] corner=16.64(continuous)
+              ~_TtC13IconRenderingP33_53BCAF12E31277885D005F995820486A21ICRIconRenderingLayer frame=[0.0,0.0 64.0x64.0]
+               ~RBSurfaceContentsLayer frame=[0.0,0.0 0.0x0.0] contents
+          SBIconPLKLegibilityView frame=[7.7,67.0 48.0x19.7] win=[315.7,357.7 48.0x19.7]
+           _PLKLegibilityContainerView frame=[0.0,0.0 48.0x19.7] win=[315.7,357.7 48.0x19.7] layer=_PLKDontAllowGroupOpacityOrGroupBlendingLayer
+            _PFTImageView frame=[-16.6,-18.6 82.0x55.7] win=[299.1,339.1 82.0x55.7] filters={vibrantColorMatrix/vibrantColorMatrix inputColorMatrix={length = 80, bytes = 0x21b0d23f 759398bf 8fc2f5bd 00000000 ... cdccccbe 00000000 }} contents
+            _PFTImageView frame=[0.0,0.0 48.0x19.7] win=[315.7,357.7 48.0x19.7] filters={multiplyColor/multiplyColor inputColor=rgba(1.000,1.000)} contents
+        SBIconView frame=[122.7,290.7 64.0x78.0] win=[122.7,290.7 64.0x78.0]
+         SBHTouchPassThroughView frame=[0.0,0.0 64.0x78.0] win=[122.7,290.7 64.0x78.0]
+          SBHTouchPassThroughView frame=[0.0,0.0 64.0x64.0] win=[122.7,290.7 64.0x64.0]
+           SBIconImageView frame=[0.0,0.0 64.0x64.0] win=[122.7,290.7 64.0x64.0] filters={brightness/multiplyColor inputColor=rgba(1.000,1.000)}
+            SBHIconLayerView frame=[0.0,0.0 64.0x64.0] win=[122.7,290.7 64.0x64.0] corner=16.64(continuous)
+             ~ICRIconLayer frame=[0.0,0.0 64.0x64.0] corner=16.64(continuous)
+              ~_TtC13IconRenderingP33_53BCAF12E31277885D005F995820486A21ICRIconRenderingLayer frame=[0.0,0.0 64.0x64.0]
+               ~RBSurfaceContentsLayer frame=[0.0,0.0 0.0x0.0] contents
+          SBIconPLKLegibilityView frame=[3.7,67.0 56.3x19.7] win=[126.3,357.7 56.3x19.7]
+           _PLKLegibilityContainerView frame=[0.0,0.0 56.3x19.7] win=[126.3,357.7 56.3x19.7] layer=_PLKDontAllowGroupOpacityOrGroupBlendingLayer
+            _PFTImageView frame=[-16.6,-18.6 90.3x55.7] win=[109.7,339.1 90.3x55.7] filters={vibrantColorMatrix/vibrantColorMatrix inputColorMatrix={length = 80, bytes = 0x21b0d23f 759398bf 8fc2f5bd 00000000 ... cdccccbe 00000000 }} contents
+            _PFTImageView frame=[0.0,0.0 56.3x19.7] win=[126.3,357.7 56.3x19.7] filters={multiplyColor/multiplyColor inputColor=rgba(1.000,1.000)} contents
+        SBIconView frame=[211.7,90.0 164.3x178.3] win=[211.7,90.0 164.3x178.3]
+         SBHTouchPassThroughView frame=[0.0,0.0 164.3x178.3] win=[211.7,90.0 164.3x178.3]
+          SBHTouchPassThroughView frame=[0.0,0.0 164.3x164.3] win=[211.7,90.0 164.3x164.3]
+           UIView frame=[0.0,0.0 164.3x164.3] win=[211.7,90.0 164.3x164.3] corner=27.94(continuous)
+            UIView frame=[0.0,0.0 164.3x164.3] win=[211.7,90.0 164.3x164.3] corner=27.94(continuous)
+             UIView frame=[0.0,0.0 164.3x164.3] win=[211.7,90.0 164.3x164.3] HIDDEN corner=27.94(continuous)
+             SBHWidgetStackScrollView frame=[0.0,0.0 164.3x164.3] win=[211.7,90.0 164.3x164.3]
+              _UIScrollViewScrollIndicator frame=[3.0,322.7 96.3x3.0] win=[214.7,248.3 96.3x3.0] alpha=0.000 opacity=0.000
+               UIView frame=[0.0,0.0 96.3x3.0] win=[214.7,248.3 96.3x3.0] corner=1.50(continuous) bg=rgba(0.000,0.350)
+              SBHWidgetContainerView frame=[0.0,164.3 164.3x164.3] win=[211.7,90.0 164.3x164.3] corner=27.94(continuous)
+               UIView frame=[0.0,0.0 164.3x164.3] win=[211.7,90.0 164.3x164.3]
+                CHUISWidgetHostViewControllerView frame=[0.0,0.0 164.3x164.3] win=[211.7,90.0 164.3x164.3]
+                 UIVisualEffectView frame=[0.0,0.0 164.3x164.3] win=[211.7,90.0 164.3x164.3] corner=27.94(continuous) bg=rgba(1.000,1.000)
+                 BSUIVibrancyEffectView frame=[0.0,0.0 164.3x164.3] win=[211.7,90.0 164.3x164.3]
+                  UIView frame=[0.0,0.0 164.3x164.3] win=[211.7,90.0 164.3x164.3]
+                   _UIScenePresentationView frame=[0.0,0.0 164.3x164.3] win=[211.7,90.0 164.3x164.3] alpha=0.000 corner=27.94(continuous) opacity=0.000
+                    _UISceneLayerHostContainerView frame=[0.0,0.0 164.3x164.3] win=[211.7,90.0 164.3x164.3]
+                     _UITouchPassthroughView frame=[0.0,0.0 164.3x164.3] win=[211.7,90.0 164.3x164.3]
+                   UIView frame=[0.0,0.0 164.3x164.3] win=[211.7,90.0 164.3x164.3] HIDDEN alpha=0.000 corner=27.94(continuous) opacity=0.000
+                   CHUISLiveSnapshotView frame=[0.0,0.0 164.3x164.3] win=[211.7,90.0 164.3x164.3] corner=27.94(continuous)
+                    _UISceneSnapshotPresentationView frame=[0.0,0.0 164.3x164.3] win=[211.7,90.0 164.3x164.3] contents
+                 ChronoUIServices.CHUISSolariumEffectView frame=[0.0,0.0 164.3x164.3] win=[211.7,90.0 164.3x164.3] corner=27.94(continuous)
+                  _TtGC7SwiftUI14_UIHostingViewVS_7AnyView_ frame=[0.0,0.0 164.3x164.3] win=[211.7,90.0 164.3x164.3]
+                   ~SwiftUI.SDFLayer frame=[0.0,0.0 164.3x164.3]
+                    ~CALayer frame=[0.0,0.0 164.3x164.3]
+                     ~CASDFLayer frame=[0.0,0.0 164.3x164.3] name=@1 filters={vibrantColorMatrix/vibrantColorMatrix inputColorMatrix={length = 80, bytes = 0xd781733f e02d00bf 16d94ebd 00000000 ... 0000803f 00000000 }}
+                      ~CALayer frame=[0.0,0.0 0.0x0.0]
+                       ~CASDFElementLayer frame=[0.0,0.0 164.3x164.3] corner=27.94(continuous)
+            UIPageControl frame=[162.4,58.4 16.7x47.4] win=[374.1,148.4 16.7x47.4] xf=AT(a=0.6500 b=0.0000 c=0.0000 d=0.6500 tx=0.00 ty=0.00) t3d=T3D(sx=0.6500 sy=0.6500 tx=0.00 ty=0.00 tz=0.00 m12=0.0000 m34=0.00000)
+             _UIPageControlContentView frame=[0.0,0.0 25.7x73.0] win=[374.1,148.4 16.7x47.4]
+              UIVisualEffectView frame=[0.0,0.0 25.7x73.0] win=[374.1,148.4 16.7x47.4] alpha=0.000 opacity=0.000
+               _UIVisualEffectBackdropView frame=[0.0,0.0 25.7x73.0] win=[374.1,148.4 16.7x47.4] layer=UICABackdropLayer corner=12.83(continuous) filters={luminanceCurveMap/luminanceCurveMap inputAmount=0.6 inputValues=[0.725, 0.825, 0.76, 0.73] ; colorSaturate/colorSaturate inputAmount=1.35 ; colorBrightness/colorBrightness inputAmount=0.12 ; gaussianBlur/gaussianBlur inputRadius=29.5 inputNormalizeEdges=1 inputDither=1} scale=0.25 marginWidth=0 zoom=0 enabled=1 captureOnly=0
+              _UIPageControlIndicatorContentView frame=[0.0,14.0 25.7x45.0] win=[374.1,157.5 16.7x29.2]
+               _UIPageIndicatorView frame=[8.0,0.2 9.7x9.7] win=[379.3,157.7 6.3x6.3]
+                _UIPageIndicatorImageView frame=[0.0,0.0 9.7x9.7] win=[379.3,157.7 6.3x6.3] contents
+               _UIPageIndicatorView frame=[8.0,17.5 9.7x9.7] win=[379.3,168.9 6.3x6.3]
+                _UIPageIndicatorImageView frame=[0.0,0.0 9.7x9.7] win=[379.3,168.9 6.3x6.3] contents
+               _UIPageIndicatorView frame=[8.0,35.5 9.7x9.7] win=[379.3,180.6 6.3x6.3]
+                _UIPageIndicatorImageView frame=[0.0,0.0 9.7x9.7] win=[379.3,180.6 6.3x6.3] contents
+          SBIconPLKLegibilityView frame=[48.0,167.3 68.0x19.7] win=[259.7,257.3 68.0x19.7]
+           _PLKLegibilityContainerView frame=[0.0,0.0 68.0x19.7] win=[259.7,257.3 68.0x19.7] layer=_PLKDontAllowGroupOpacityOrGroupBlendingLayer
+            _PFTImageView frame=[-16.6,-18.6 102.0x55.7] win=[243.1,238.7 102.0x55.7] filters={vibrantColorMatrix/vibrantColorMatrix inputColorMatrix={length = 80, bytes = 0x21b0d23f 759398bf 8fc2f5bd 00000000 ... cdccccbe 00000000 }} contents
+            _PFTImageView frame=[0.0,0.0 68.0x19.7] win=[259.7,257.3 68.0x19.7] filters={multiplyColor/multiplyColor inputColor=rgba(1.000,1.000)} contents
+        SBIconView frame=[308.0,391.0 64.0x78.0] win=[308.0,391.0 64.0x78.0]
+         SBHTouchPassThroughView frame=[0.0,0.0 64.0x78.0] win=[308.0,391.0 64.0x78.0]
+          SBHTouchPassThroughView frame=[0.0,0.0 64.0x64.0] win=[308.0,391.0 64.0x64.0]
+           SBIconImageView frame=[0.0,0.0 64.0x64.0] win=[308.0,391.0 64.0x64.0] filters={brightness/multiplyColor inputColor=rgba(1.000,1.000)}
+            SBHIconLayerView frame=[0.0,0.0 64.0x64.0] win=[308.0,391.0 64.0x64.0] corner=16.64(continuous)
+             ~ICRIconLayer frame=[0.0,0.0 64.0x64.0] corner=16.64(continuous)
+              ~_TtC13IconRenderingP33_53BCAF12E31277885D005F995820486A21ICRIconRenderingLayer frame=[0.0,0.0 64.0x64.0]
+               ~RBSurfaceContentsLayer frame=[0.0,0.0 0.0x0.0] contents
+          SBIconPLKLegibilityView frame=[-0.3,67.0 64.3x19.7] win=[307.7,458.0 64.3x19.7]
+           _PLKLegibilityContainerView frame=[0.0,0.0 64.3x19.7] win=[307.7,458.0 64.3x19.7] layer=_PLKDontAllowGroupOpacityOrGroupBlendingLayer
+            _PFTImageView frame=[-16.6,-18.6 98.3x55.7] win=[291.1,439.4 98.3x55.7] filters={vibrantColorMatrix/vibrantColorMatrix inputColorMatrix={length = 80, bytes = 0x21b0d23f 759398bf 8fc2f5bd 00000000 ... cdccccbe 00000000 }} contents
+            _PFTImageView frame=[0.0,0.0 64.3x19.7] win=[307.7,458.0 64.3x19.7] filters={multiplyColor/multiplyColor inputColor=rgba(1.000,1.000)} contents
+        SBIconView frame=[30.3,290.7 64.0x78.0] win=[30.3,290.7 64.0x78.0]
+         SBHTouchPassThroughView frame=[0.0,0.0 64.0x78.0] win=[30.3,290.7 64.0x78.0]
+          SBHTouchPassThroughView frame=[0.0,0.0 64.0x64.0] win=[30.3,290.7 64.0x64.0]
+           SBIconImageView frame=[0.0,0.0 64.0x64.0] win=[30.3,290.7 64.0x64.0]
+            SBHIconLayerView frame=[0.0,0.0 64.0x64.0] win=[30.3,290.7 64.0x64.0] corner=16.64(continuous)
+             ~ICRIconLayer frame=[0.0,0.0 64.0x64.0] corner=16.64(continuous)
+              ~_TtC13IconRenderingP33_53BCAF12E31277885D005F995820486A21ICRIconRenderingLayer frame=[0.0,0.0 64.0x64.0]
+               ~RBSurfaceContentsLayer frame=[0.0,0.0 0.0x0.0] contents
+          SBIconPLKLegibilityView frame=[-2.3,67.0 68.0x19.7] win=[28.0,357.7 68.0x19.7]
+           _PLKLegibilityContainerView frame=[0.0,0.0 68.0x19.7] win=[28.0,357.7 68.0x19.7] layer=_PLKDontAllowGroupOpacityOrGroupBlendingLayer
+            _PFTImageView frame=[-16.6,-18.6 102.0x55.7] win=[11.4,339.1 102.0x55.7] filters={vibrantColorMatrix/vibrantColorMatrix inputColorMatrix={length = 80, bytes = 0x21b0d23f 759398bf 8fc2f5bd 00000000 ... cdccccbe 00000000 }} contents
+            _PFTImageView frame=[0.0,0.0 68.0x19.7] win=[28.0,357.7 68.0x19.7] filters={multiplyColor/multiplyColor inputColor=rgba(1.000,1.000)} contents
+        SBIconView frame=[215.7,290.7 64.0x78.0] win=[215.7,290.7 64.0x78.0]
+         SBHTouchPassThroughView frame=[0.0,0.0 64.0x78.0] win=[215.7,290.7 64.0x78.0]
+          SBHTouchPassThroughView frame=[0.0,0.0 64.0x64.0] win=[215.7,290.7 64.0x64.0]
+           SBIconImageView frame=[0.0,0.0 64.0x64.0] win=[215.7,290.7 64.0x64.0]
+            SBHIconLayerView frame=[0.0,0.0 64.0x64.0] win=[215.7,290.7 64.0x64.0] corner=16.64(continuous)
+             ~ICRIconLayer frame=[0.0,0.0 64.0x64.0] corner=16.64(continuous)
+              ~_TtC13IconRenderingP33_53BCAF12E31277885D005F995820486A21ICRIconRenderingLayer frame=[0.0,0.0 64.0x64.0]
+               ~RBSurfaceContentsLayer frame=[0.0,0.0 0.0x0.0] contents
+          SBIconPLKLegibilityView frame=[-7.0,67.0 77.7x19.7] win=[208.7,357.7 77.7x19.7]
+           _PLKLegibilityContainerView frame=[0.0,0.0 77.7x19.7] win=[208.7,357.7 77.7x19.7] layer=_PLKDontAllowGroupOpacityOrGroupBlendingLayer
+            _PFTImageView frame=[-16.6,-18.6 111.7x55.7] win=[192.1,339.1 111.7x55.7] filters={vibrantColorMatrix/vibrantColorMatrix inputColorMatrix={length = 80, bytes = 0x21b0d23f 759398bf 8fc2f5bd 00000000 ... cdccccbe 00000000 }} contents
+            _PFTImageView frame=[0.0,0.0 77.7x19.7] win=[208.7,357.7 77.7x19.7] filters={multiplyColor/multiplyColor inputColor=rgba(1.000,1.000)} contents
+       SBIconListView frame=[804.0,0.0 402.0x874.0] win=[402.0,0.0 402.0x874.0]
+       SBIconListView frame=[1206.0,0.0 402.0x874.0] win=[804.0,0.0 402.0x874.0]
+      SBFolderScrollAccessoryView frame=[162.0,690.3 78.0x56.7] win=[162.0,690.3 78.0x56.7]
+       SBIconListPageControl frame=[0.0,13.3 78.0x30.0] win=[162.0,703.7 78.0x30.0]
+        _UIPageControlContentView frame=[0.0,0.0 78.0x30.0] win=[162.0,703.7 78.0x30.0] corner=15.00(continuous)
+         UIView frame=[0.0,0.0 78.0x30.0] win=[162.0,703.7 78.0x30.0] corner=15.00(continuous)
+         _UIPageControlIndicatorContentView frame=[20.7,-0.3 36.0x30.0] win=[182.7,703.4 36.0x30.0]
+          _UIPageIndicatorView frame=[0.0,11.0 8.0x8.0] win=[182.7,714.4 8.0x8.0]
+           _UIPageIndicatorImageView frame=[0.0,0.0 8.0x8.0] win=[182.7,714.4 8.0x8.0] contents
+          _UIPageIndicatorView frame=[14.0,11.0 8.0x8.0] win=[196.7,714.4 8.0x8.0]
+           _UIPageIndicatorImageView frame=[0.0,0.0 8.0x8.0] win=[196.7,714.4 8.0x8.0] contents
+          _UIPageIndicatorView frame=[28.0,11.0 8.0x8.0] win=[210.7,714.4 8.0x8.0]
+           _UIPageIndicatorImageView frame=[0.0,0.0 8.0x8.0] win=[210.7,714.4 8.0x8.0] contents
+       SBHSearchPillView frame=[0.8,13.6 76.4x29.4] win=[162.8,704.0 76.4x29.4] alpha=0.000 xf=AT(a=0.9800 b=0.0000 c=0.0000 d=0.9800 tx=0.00 ty=0.00) opacity=0.000 t3d=T3D(sx=0.9800 sy=0.9800 tx=0.00 ty=0.00 tz=0.00 m12=0.0000 m34=0.00000) anims=SBFolderScrollAccessoryAuxiliaryViewMatchMoveAnimation,SBFolderScrollAccessoryAuxiliaryViewScaleAnimation
+        UIView frame=[0.0,0.0 78.0x30.0] win=[162.8,704.0 76.4x29.4]
+         UIImageView frame=[11.7,9.3 11.3x10.7] win=[174.2,713.1 11.1x10.5] contents
+         UILabel frame=[26.0,7.7 40.3x14.3] win=[188.3,711.5 39.5x14.0] layer=_UILabelLayer contents font=.SFUI-Medium/12.00 text="Search" color=rgba(1.000,0.700)
+      SBDockView frame=[0.0,753.7 402.0x120.3] win=[0.0,753.7 402.0x120.3]
+       UIView frame=[17.0,0.0 368.0x103.3] win=[17.0,753.7 368.0x103.3] corner=39.00(continuous)
+        SBDockIconListView frame=[-17.0,0.0 402.0x103.3] win=[0.0,753.7 402.0x103.3]
+         SBIconView frame=[125.0,19.7 64.0x64.0] win=[125.0,773.3 64.0x64.0]
+          SBHTouchPassThroughView frame=[0.0,0.0 64.0x64.0] win=[125.0,773.3 64.0x64.0]
+           SBHTouchPassThroughView frame=[0.0,0.0 64.0x64.0] win=[125.0,773.3 64.0x64.0]
+            SBIconImageView frame=[0.0,0.0 64.0x64.0] win=[125.0,773.3 64.0x64.0]
+             SBHIconLayerView frame=[0.0,0.0 64.0x64.0] win=[125.0,773.3 64.0x64.0] corner=16.64(continuous)
+              ~ICRIconLayer frame=[0.0,0.0 64.0x64.0] corner=16.64(continuous)
+               ~_TtC13IconRenderingP33_53BCAF12E31277885D005F995820486A21ICRIconRenderingLayer frame=[0.0,0.0 64.0x64.0]
+                ~RBSurfaceContentsLayer frame=[0.0,0.0 0.0x0.0] contents
+         SBIconView frame=[213.0,19.7 64.0x64.0] win=[213.0,773.3 64.0x64.0]
+          SBHTouchPassThroughView frame=[0.0,0.0 64.0x64.0] win=[213.0,773.3 64.0x64.0]
+           SBHTouchPassThroughView frame=[0.0,0.0 64.0x64.0] win=[213.0,773.3 64.0x64.0]
+            SBIconImageView frame=[0.0,0.0 64.0x64.0] win=[213.0,773.3 64.0x64.0]
+             SBHIconLayerView frame=[0.0,0.0 64.0x64.0] win=[213.0,773.3 64.0x64.0] corner=16.64(continuous)
+              ~ICRIconLayer frame=[0.0,0.0 64.0x64.0] corner=16.64(continuous)
+               ~_TtC13IconRenderingP33_53BCAF12E31277885D005F995820486A21ICRIconRenderingLayer frame=[0.0,0.0 64.0x64.0]
+                ~RBSurfaceContentsLayer frame=[0.0,0.0 0.0x0.0] contents
+     UIView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] alpha=0.000 opacity=0.000
+     SBFTouchPassThroughView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] HIDDEN
+     SBHTouchPassThroughView frame=[0.0,0.0 402.0x67.0] win=[0.0,0.0 402.0x67.0]
+      SBHEditingDoneButton frame=[297.0,19.0 66.0x28.0] win=[297.0,19.0 66.0x28.0] corner=14.00(continuous) filters={highlightBrightness/colorBrightness inputAmount=0 ; highlightSaturation/colorSaturate inputAmount=1 ; enabledMultiplyColor/multiplyColor inputColor=rgba(1.000,1.000)}
+       _UISystemBackgroundView frame=[0.0,0.0 66.0x28.0] win=[297.0,19.0 66.0x28.0]
+        UIView frame=[0.0,0.0 66.0x28.0] win=[297.0,19.0 66.0x28.0]
+         UIImageView frame=[10.3,1.6 44.3x26.0] win=[307.3,20.6 44.3x26.0] contents
+      SBHEditButton frame=[39.0,19.0 66.0x28.0] win=[39.0,19.0 66.0x28.0] corner=14.00(continuous) filters={highlightBrightness/colorBrightness inputAmount=0 ; highlightSaturation/colorSaturate inputAmount=1 ; enabledMultiplyColor/multiplyColor inputColor=rgba(1.000,1.000)}
+       _UISystemBackgroundView frame=[0.0,0.0 66.0x28.0] win=[39.0,19.0 66.0x28.0]
+        UIView frame=[0.0,0.0 66.0x28.0] win=[39.0,19.0 66.0x28.0]
+         UIImageView frame=[14.9,1.6 35.0x26.0] win=[53.9,20.6 35.0x26.0] contents
+     _SBRootFolderLayoutWrapperView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] HIDDEN
+    STUIStatusBar_Wrapper frame=[0.0,0.0 402.0x54.0] win=[0.0,0.0 402.0x54.0] HIDDEN alpha=0.000 opacity=0.000 anims=SBFolderControllerFakeStatusBarMatchMoveKey
+    SBFolderControllerBackgroundView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+     MTMaterialView frame=[-27.0,-60.0 456.8x993.2] win=[-27.0,-60.0 456.8x993.2] layer=MTMaterialLayer filters={gaussianBlur/gaussianBlur inputRadius=9 inputNormalizeEdges=1 inputQuality=default inputDither=1 ; colorMatrix/colorMatrix inputColorMatrix={length = 80, bytes = 0x0000403f 00000000 00000000 00000000 ... 0000403f 0000803e } ; opacityColorMatrix/colorMatrix inputColorMatrix={length = 80, bytes = 0x0000803f 00000000 00000000 00000000 ... 0000803f 00000000 }}
+    SBFolderContainerView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+     SBFloatyFolderView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+      UIView frame=[48.0,260.7 305.7x353.0] win=[48.0,260.7 305.7x353.0]
+       SBFloatyFolderBackgroundClipView frame=[0.0,0.0 305.7x353.0] win=[48.0,260.7 305.7x353.0]
+        SBFolderBackgroundView frame=[0.0,0.0 305.7x353.0] win=[48.0,260.7 305.7x353.0] corner=38.00(continuous)
+        SBFloatyFolderScrollView frame=[0.0,0.0 305.7x353.0] win=[48.0,260.7 305.7x353.0]
+         SBIconListView frame=[0.0,0.0 305.7x353.0] win=[48.0,260.7 305.7x353.0]
+          SBIconView frame=[28.3,28.3 64.0x78.0] win=[76.3,289.0 64.0x78.0] anims=SBIconYTranslation,SBIconRotation,SBIconXTranslation
+           SBHTouchPassThroughView frame=[0.0,0.0 64.0x78.0] win=[76.3,289.0 64.0x78.0]
+            SBHTouchPassThroughView frame=[0.0,0.0 64.0x64.0] win=[76.3,289.0 64.0x64.0]
+             SBIconImageView frame=[0.0,0.0 64.0x64.0] win=[76.3,289.0 64.0x64.0]
+              SBHIconLayerView frame=[0.0,0.0 64.0x64.0] win=[76.3,289.0 64.0x64.0] corner=16.64(continuous)
+               ~ICRIconLayer frame=[0.0,0.0 64.0x64.0] corner=16.64(continuous)
+                ~_TtC13IconRenderingP33_53BCAF12E31277885D005F995820486A21ICRIconRenderingLayer frame=[0.0,0.0 64.0x64.0]
+                 ~RBSurfaceContentsLayer frame=[0.0,0.0 0.0x0.0] contents
+            SBIconPLKLegibilityView frame=[5.7,67.0 52.0x19.7] win=[82.0,356.0 52.0x19.7]
+             _PLKLegibilityContainerView frame=[0.0,0.0 52.0x19.7] win=[82.0,356.0 52.0x19.7] layer=_PLKDontAllowGroupOpacityOrGroupBlendingLayer
+              _PFTImageView frame=[-16.6,-18.6 86.0x55.7] win=[65.4,337.4 86.0x55.7] filters={vibrantColorMatrix/vibrantColorMatrix inputColorMatrix={length = 80, bytes = 0x21b0d23f 759398bf 8fc2f5bd 00000000 ... cdccccbe 00000000 }} contents
+              _PFTImageView frame=[0.0,0.0 52.0x19.7] win=[82.0,356.0 52.0x19.7] filters={multiplyColor/multiplyColor inputColor=rgba(1.000,1.000)} contents
+            SBMinusCloseBoxView frame=[-10.0,-10.0 26.0x26.0] win=[66.3,279.0 26.0x26.0] filters={highlightBrightness/colorBrightness inputAmount=0 ; highlightSaturation/colorSaturate inputAmount=1 ; enabledMultiplyColor/multiplyColor inputColor=rgba(1.000,1.000)} font=.SFUI-Regular/18.00
+             SBHomeScreenMaterialView frame=[0.0,0.0 26.0x26.0] win=[66.3,279.0 26.0x26.0] corner=13.00(continuous)
+              MTMaterialView frame=[0.0,0.0 26.0x26.0] win=[66.3,279.0 26.0x26.0] layer=MTMaterialLayer corner=13.00(continuous) filters={luminanceCurveMap/luminanceCurveMap inputAmount=0.5 inputValues=[0.3, 0.5, 1, 0.77] ; colorSaturate/colorSaturate inputAmount=1.8 ; colorBrightness/colorBrightness inputAmount=0.12 ; gaussianBlur/gaussianBlur inputRadius=29.5 inputNormalizeEdges=1 inputQuality=default inputDither=1}
+              UIView frame=[0.0,0.0 26.0x26.0] win=[66.3,279.0 26.0x26.0] corner=13.00(continuous)
+              UIView frame=[0.0,0.0 26.0x26.0] win=[66.3,279.0 26.0x26.0] alpha=0.420 corner=13.00(continuous) bg=rgba(1.000,1.000) opacity=0.420
+              UIImageView frame=[0.0,0.0 26.0x26.0] win=[66.3,279.0 26.0x26.0] comp=colorBurnBlendMode contents
+              UIImageView frame=[0.0,0.0 26.0x26.0] win=[66.3,279.0 26.0x26.0] alpha=0.300 opacity=0.300 comp=plusD contents
+         SBIconListView frame=[305.7,0.0 305.7x353.0] win=[353.7,260.7 305.7x353.0]
+       SBIconListPageControl frame=[125.2,322.2 55.3x25.7] win=[173.2,582.8 55.3x25.7]
+        _UIPageControlContentView frame=[0.0,0.0 55.3x25.7] win=[173.2,582.8 55.3x25.7]
+         UIVisualEffectView frame=[0.0,0.0 55.3x25.7] win=[173.2,582.8 55.3x25.7] alpha=0.000 opacity=0.000
+          _UIVisualEffectBackdropView frame=[0.0,0.0 55.3x25.7] win=[173.2,582.8 55.3x25.7] layer=UICABackdropLayer corner=12.83(continuous) filters={luminanceCurveMap/luminanceCurveMap inputAmount=0.6 inputValues=[0.725, 0.825, 0.76, 0.73] ; colorSaturate/colorSaturate inputAmount=1.35 ; colorBrightness/colorBrightness inputAmount=0.12 ; gaussianBlur/gaussianBlur inputRadius=29.5 inputNormalizeEdges=1 inputDither=1} scale=0.25 marginWidth=0 zoom=0 enabled=1 captureOnly=0
+         _UIPageControlIndicatorContentView frame=[14.0,0.0 27.3x25.7] win=[187.2,582.8 27.3x25.7]
+          _UIPageIndicatorView frame=[0.2,8.0 9.7x9.7] win=[187.3,590.8 9.7x9.7]
+           _UIPageIndicatorImageView frame=[0.0,0.0 9.7x9.7] win=[187.3,590.8 9.7x9.7] contents
+          _UIPageIndicatorView frame=[17.5,8.0 9.7x9.7] win=[204.7,590.8 9.7x9.7]
+           _UIPageIndicatorImageView frame=[0.0,0.0 9.7x9.7] win=[204.7,590.8 9.7x9.7] contents
+      SBFolderTitleTextField frame=[41.0,191.0 319.7x62.0] win=[41.0,191.0 319.7x62.0] corner=31.00(continuous) font=.SFUI-Bold/24.00 text="Healthcare & Fitness"
+       _UITextFieldRoundedRectBackgroundViewNeue frame=[0.0,4.0 319.7x54.0] win=[41.0,195.0 319.7x54.0] alpha=0.000 corner=14.00(continuous) bg=rgba(1.000,1.000) opacity=0.000 border=0.33 rgba(0.000,0.200)
+       _UITouchPassthroughView frame=[0.0,0.0 246.2x58.0] win=[41.0,191.0 246.2x58.0]
+       _UITextFieldClearButton frame=[277.3,20.0 22.3x21.7] win=[318.3,211.0 22.3x21.7] font=.SFUI-Regular/18.00
+        UIImageView frame=[0.0,0.0 22.3x21.7] win=[318.3,211.0 22.3x21.7] contents
+       _UITextLayoutCanvasView frame=[31.2,2.0 246.2x58.0] win=[72.2,193.0 246.2x58.0]
+        _UITextLayoutFragmentView frame=[-16.0,13.7 295.0x31.3] win=[56.2,206.7 295.0x31.3] contents
+  SBHomeScreenBackdropView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+   MTMaterialView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] HIDDEN alpha=0.000 layer=MTMaterialLayer opacity=0.000 filters={gaussianBlur/gaussianBlur inputRadius=0 inputNormalizeEdges=1 inputQuality=default inputDither=1}
+   UIImageView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] HIDDEN
+ SBRecycledViewsContainer frame=[0.0,0.0 0.0x0.0] win=[0.0,0.0 0.0x0.0] HIDDEN alpha=0.000 opacity=0.000
+
+######## WINDOW SBSystemApertureWindow level=0.0
+SBSystemApertureWindow frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] layer=UIWindowLayer
+ SBFTouchPassThroughView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+  UIView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+   _SBSystemApertureMagiciansCurtainView frame=[138.3,14.0 125.3x36.7] win=[138.3,14.0 125.3x36.7] corner=18.33(id1) filters={colorInvertDisplayAware/colorInvertDisplayAware inputReversed=1}
+    _SBGainMapView frame=[0.0,0.0 125.3x36.7] win=[138.3,14.0 125.3x36.7] layer=CAGainMapLayer corner=18.33(id1)
+    SBGainMapSubstituteView frame=[0.0,0.0 125.3x36.7] win=[138.3,14.0 125.3x36.7] HIDDEN corner=18.33(id1) bg=rgba(0.000,1.000)
+  _UIPortalView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] HIDDEN layer=CAPortalLayer
+  _UIPortalView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] HIDDEN alpha=0.000 layer=CAPortalLayer opacity=0.000
+
+######## WINDOW SBSystemApertureWindow level=0.0
+SBSystemApertureWindow frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] layer=UIWindowLayer
+ SBFTouchPassThroughView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+  SBFTouchPassThroughView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+   UIView frame=[218.0,28.0 9.0x9.0] win=[218.0,28.0 9.0x9.0]
+   MTMaterialView frame=[0.0,-360.0 402.0x360.0] win=[0.0,-360.0 402.0x360.0] HIDDEN layer=MTMaterialLayer filters={variableBlur/variableBlur inputRadius=0.4 inputNormalizeEdges=1 inputQuality=default inputDither=1}
+   UIView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+    UIView frame=[138.3,14.0 125.3x36.7] win=[138.3,14.0 125.3x36.7] filters={colorInvertDisplayAware/colorInvertDisplayAware inputReversed=1}
+     _UILumaTrackingBackdropView frame=[0.0,0.0 125.3x36.7] win=[138.3,14.0 125.3x36.7] layer=CABackdropLayer corner=18.33(id1) scale=0.5 marginWidth=0 zoom=0 enabled=1 captureOnly=1
+     UIView frame=[-1.7,-1.7 128.7x40.0] win=[136.7,12.3 128.7x40.0] alpha=0.000 corner=20.00(continuous) bg=rgba(0.466,0.466,0.466,1.000) opacity=0.000 filters={plusL/plusL}
+     _SBAdaptiveKeyLineBackdropView frame=[-1.7,-1.7 128.7x40.0] win=[136.7,12.3 128.7x40.0] alpha=0.000 layer=CABackdropLayer corner=20.00(continuous) opacity=0.000 filters={colorMatrix/colorMatrix inputColorMatrix={length = 80, bytes = 0x00000000 00000000 00000000 00000000 ... 8fc2f53d 00000000 }} scale=1 marginWidth=0 zoom=0 enabled=1 captureOnly=0
+     UIView frame=[1.0,1.0 123.3x34.7] win=[139.3,15.0 123.3x34.7] corner=17.33(id1)
+     _SBSystemApertureGainMapView frame=[0.0,0.0 125.3x36.7] win=[138.3,14.0 125.3x36.7] corner=18.33(id1)
+      _SBGainMapView frame=[0.0,0.0 125.3x36.7] win=[138.3,14.0 125.3x36.7] layer=CAGainMapLayer corner=18.33(id1)
+      SBGainMapSubstituteView frame=[0.0,0.0 125.3x36.7] win=[138.3,14.0 125.3x36.7] HIDDEN corner=18.33(id1) bg=rgba(0.000,1.000)
+   UIView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+    _SBSystemApertureMagiciansCurtainView frame=[138.3,14.0 125.3x36.7] win=[138.3,14.0 125.3x36.7] corner=18.33(id1) filters={colorInvertDisplayAware/colorInvertDisplayAware inputReversed=1}
+     _SBGainMapView frame=[0.0,0.0 125.3x36.7] win=[138.3,14.0 125.3x36.7] layer=CAGainMapLayer corner=18.33(id1)
+     SBGainMapSubstituteView frame=[0.0,0.0 125.3x36.7] win=[138.3,14.0 125.3x36.7] HIDDEN corner=18.33(id1) bg=rgba(0.000,1.000)
+    UIView frame=[138.3,14.0 125.3x36.7] win=[138.3,14.0 125.3x36.7] filters={colorInvertDisplayAware/colorInvertDisplayAware inputReversed=1}
+     UIView frame=[0.7,0.7 124.0x35.3] win=[139.0,14.7 124.0x35.3] corner=17.67(id1) bg=rgba(0.000,1.000)
+   SBFTouchPassThroughView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+    SBSystemApertureContainerView frame=[138.3,14.0 125.3x36.7] win=[138.3,14.0 125.3x36.7] corner=18.33(id1) filters={colorInvertDisplayAware/colorInvertDisplayAware inputReversed=1}
+     UIView frame=[-10.0,-4.0 145.3x52.0] win=[128.3,10.0 145.3x52.0]
+     UIView frame=[0.0,0.0 125.3x36.7] win=[138.3,14.0 125.3x36.7] corner=18.33(id1)
+      _SBSystemApertureContainerViewScalingContentView frame=[0.0,0.0 125.3x36.7] win=[138.3,14.0 125.3x36.7] corner=18.33(id1)
+       _SBSystemApertureContainerViewRotatingContentView frame=[0.0,0.0 125.3x36.7] win=[138.3,14.0 125.3x36.7]
+  _UIPortalView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] HIDDEN layer=CAPortalLayer
+  _UIPortalView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] HIDDEN alpha=0.000 layer=CAPortalLayer opacity=0.000
+
+######## WINDOW SBRootSceneWindow level=0.0
+SBRootSceneWindow frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] layer=UIWindowLayer bg=rgba(0.000,1.000)
+ UIView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+  _UIScenePresentationView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+   _UISceneLayerHostContainerView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+    _UITouchPassthroughView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+     _UIContextLayerHostView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] layer=CALayerHost
+     _UIContextLayerHostView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] layer=CALayerHost
+     _UIContextLayerHostView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] layer=CALayerHost
+     _UIContextLayerHostView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] layer=CALayerHost
+     _UIContextLayerHostView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] layer=CALayerHost
+     _UIContextLayerHostView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] layer=CALayerHost
+     _UIContextLayerHostView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] layer=CALayerHost
+  _UIScenePresentationView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+   _UISceneLayerHostContainerView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+    _UITouchPassthroughView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+     _UIContextLayerHostView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] layer=CALayerHost
+     _UIContextLayerHostView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] layer=CALayerHost
+  _UIScenePresentationView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+   _UISceneLayerHostContainerView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+    _UITouchPassthroughView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+     _UIContextLayerHostView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] layer=CALayerHost
+     _UIContextLayerHostView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] layer=CALayerHost
+  _UIScenePresentationView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+   _UISceneLayerHostContainerView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+    _UITouchPassthroughView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+     _UIContextLayerHostView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] layer=CALayerHost
+     _UIContextLayerHostView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] layer=CALayerHost
+
+######## WINDOW _UISystemGestureWindow level=0.0
+_UISystemGestureWindow frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] layer=UIWindowLayer
+ UISystemGestureView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+
+######## WINDOW UITextEffectsWindow level=10.0
+UITextEffectsWindow frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] layer=UIWindowLayer
+ UITrackingWindowView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+  UIKeyboardItemContainerView frame=[0.0,874.0 402.0x0.0] win=[0.0,874.0 402.0x0.0]
+  UIEditingOverlayGestureView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+
+######## WINDOW UITextEffectsWindow level=10.0
+UITextEffectsWindow frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] layer=UIWindowLayer
+ UITrackingWindowView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+  UIKeyboardItemContainerView frame=[0.0,874.0 402.0x0.0] win=[0.0,874.0 402.0x0.0]
+  UIEditingOverlayGestureView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+
+######## WINDOW UITextEffectsWindow level=10.0
+UITextEffectsWindow frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] layer=UIWindowLayer
+ UITrackingWindowView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+  UIKeyboardItemContainerView frame=[0.0,874.0 402.0x0.0] win=[0.0,874.0 402.0x0.0]
+   UIKeyboardDockView frame=[0.0,0.0 0.0x0.0] win=[0.0,874.0 0.0x0.0] HIDDEN
+  UIEditingOverlayGestureView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+
+######## WINDOW UITextEffectsWindow level=10.0
+UITextEffectsWindow frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] layer=UIWindowLayer
+ UITrackingWindowView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+  UIKeyboardItemContainerView frame=[0.0,874.0 402.0x0.0] win=[0.0,874.0 402.0x0.0]
+  UIEditingOverlayGestureView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+
+######## WINDOW SBStatusBarWindow level=999.0
+SBStatusBarWindow frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] layer=UIWindowLayer
+ STUIStatusBar_Wrapper frame=[0.0,0.0 402.0x54.0] win=[0.0,0.0 402.0x54.0] alpha=0.000 opacity=0.000
+  STUIStatusBar frame=[0.0,0.0 402.0x54.0] win=[0.0,0.0 402.0x54.0]
+   STUIStatusBarForegroundView frame=[0.0,0.0 402.0x54.0] win=[0.0,0.0 402.0x54.0]
+    _UILumaTrackingBackdropView frame=[309.0,14.7 36.7x36.7] win=[309.0,14.7 36.7x36.7] HIDDEN layer=CABackdropLayer scale=0.5 marginWidth=0 zoom=0 enabled=1 captureOnly=1
+    _UILumaTrackingBackdropView frame=[55.7,14.7 36.7x36.7] win=[55.7,14.7 36.7x36.7] HIDDEN layer=CABackdropLayer scale=0.5 marginWidth=0 zoom=0 enabled=1 captureOnly=1
+    UIView frame=[6.0,2.3 193.7x10.7] win=[6.0,2.3 193.7x10.7] HIDDEN
+    UIView frame=[203.7,2.3 193.3x10.7] win=[203.7,2.3 193.3x10.7] HIDDEN
+    UIView frame=[6.0,24.3 193.7x10.7] win=[6.0,24.3 193.7x10.7] HIDDEN
+    UIView frame=[203.7,24.3 193.3x10.7] win=[203.7,24.3 193.3x10.7] HIDDEN
+    STUIStatusBarStringView frame=[53.0,22.3 42.3x20.3] win=[53.0,22.3 42.3x20.3] layer=_UILabelLayer filters={gaussianBlur/gaussianBlur inputRadius=0} contents font=.SFUI-Semibold/17.00 text="12:14" color=rgba(1.000,1.000)
+    STUIStatusBarCellularSignalView frame=[288.3,26.3 19.3x12.3] win=[288.3,26.3 19.3x12.3] filters={gaussianBlur/gaussianBlur inputRadius=0}
+     ~CALayer frame=[0.0,9.0 3.3x3.3] corner=1.17(continuous) bg=rgba(1.000,0.200)
+     ~CALayer frame=[5.3,9.0 3.3x3.3] corner=1.17(continuous) bg=rgba(1.000,0.200)
+     ~CALayer frame=[10.7,9.0 3.3x3.3] corner=1.17(continuous) bg=rgba(1.000,0.200)
+     ~CALayer frame=[16.0,9.0 3.3x3.3] corner=1.17(continuous) bg=rgba(1.000,0.200)
+    STUIStatusBarWifiSignalView frame=[315.0,26.3 17.0x12.3] win=[315.0,26.3 17.0x12.3] filters={gaussianBlur/gaussianBlur inputRadius=0}
+     ~CALayer frame=[0.0,0.0 17.0x12.3] contents
+     ~CALayer frame=[0.0,0.0 17.0x12.3] contents
+     ~CALayer frame=[0.0,0.0 17.0x12.3] contents
+    STUIStatusBarStaticBatteryView frame=[339.3,26.0 27.3x13.0] win=[339.3,26.0 27.3x13.0] filters={gaussianBlur/gaussianBlur inputRadius=0}
+     ~CALayer frame=[0.0,0.0 27.3x13.0] contents
+      ~CALayer frame=[2.0,2.0 21.0x9.0] contents
+     ~CALayer frame=[26.0,4.2 1.3x4.5] contents
+
+######## WINDOW SSScreenshotsWindow level=1115.0
+SSScreenshotsWindow frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] layer=UIWindowLayer bg=rgba(0.000,0.000)
+ UIView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] bg=rgba(0.000,0.000)
+
+######## WINDOW SBRecordingIndicatorWindow level=1120.0
+SBRecordingIndicatorWindow frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] layer=UIWindowLayer
+ UIView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+  SBRecordingIndicatorContainerView frame=[499.2,-97.2 0.0x0.0] win=[499.2,-97.2 0.0x0.0]
+   SBRecordingIndicatorView frame=[0.0,0.0 0.0x0.0] win=[499.2,-97.2 0.0x0.0] layer=SBRecordingIndicatorLayer
+  SBRecordingIndicatorContainerView frame=[499.2,-97.2 0.0x0.0] win=[499.2,-97.2 0.0x0.0]
+   SBRecordingIndicatorView frame=[0.0,0.0 0.0x0.0] win=[499.2,-97.2 0.0x0.0] layer=SBRecordingIndicatorLayer
+
+######## WINDOW SBRecordingIndicatorWindow level=1125.0
+SBRecordingIndicatorWindow frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0] layer=UIWindowLayer
+ UIView frame=[0.0,0.0 402.0x874.0] win=[0.0,0.0 402.0x874.0]
+  SBRecordingIndicatorView frame=[222.5,32.3 0.0x0.0] win=[222.5,32.3 0.0x0.0] alpha=0.000 layer=SBRecordingIndicatorLayer opacity=0.000

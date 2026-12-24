@@ -1,0 +1,50 @@
+== activityAmbientBackground.descendantrecipe
+{"descendantDescription":{"baseMaterial":{"materialFiltering":{"zoom":0.10000000000000001}}},"ancestorRecipe":"homeScreenOverlay"}
+== coplanarLeadingTrailingBackgroundBlur.materialrecipe
+{"baseMaterial":{"materialFiltering":{"saturation":1.1000000000000001,"brightness":-0.02,"blurRadius":9}},"materialSettingsVersion":2}
+== folderDark.materialrecipe
+{"materialSettingsVersion":2,"baseMaterial":{"materialFiltering":{"brightness":-0.02,"backdropScale":0.125,"blurRadius":30,"luminanceAmount":0.5,"blurAtEnd":true,"saturation":1.6000000000000001,"luminanceValues":[0.28999999999999998,-0.20000000000000001,0.375,0.65000000000000002]}}}
+== folderDarkSimplified.materialrecipe
+{"baseMaterial":{"materialFiltering":{"backdropScale":1,"colorMatrix":{"m33":0.39643200000000001,"m25":0.13200000000000001,"m21":-0.093229199999999998,"m13":-0.035378800000000002,"m42":-0.46960000000000002,"m34":0,"m22":0.24886900000000001,"m14":0,"m43":-0.091200000000000003,"m35":0.13200000000000001,"m31":-0.093490199999999996,"m23":-0.035639700000000003,"m15":0.13200000000000001,"m44":1,"m11":0.33871200000000001,"m32":-0.18294199999999999,"m24":0,"m45":0,"m12":-0.183333,"m41":-0.2392}}},"materialSettingsVersion":2}
+== folderExpandedBackgroundApp.descendantrecipe
+{"descendantDescription":{"baseMaterial":{"tinting":{"tintColor":{"alpha":1,"white":0.15686274510000001},"tintAlpha":0.40000000000000002}}},"ancestorRecipe":"folderExpandedBackgroundHome"}
+== folderExpandedBackgroundHome.materialrecipe
+{"materialSettingsVersion":2,"baseMaterial":{"tinting":{"tintColor":{"alpha":1,"white":0.15686274510000001},"tintAlpha":0.25},"materialFiltering":{"backdropScale":0.25,"blurRadius":9}}}
+== folderExpandedBackgroundHomeSimplified.materialrecipe
+{"baseMaterial":{"tinting":{"tintAlpha":0.25,"tintColor":{"white":0.15686274510000001,"alpha":1}},"materialFiltering":{"blurRadius":30,"backdropScale":0.25,"saturation":"1.15"}},"materialSettingsVersion":2}
+== folderExpandedDark.descendantrecipe
+{"descendantDescription":{"baseMaterial":{"materialFiltering":{"backdropScale":0.050000000000000003,"blurRadius":35}}},"ancestorRecipe":"folderDark"}
+== folderExpandedLight.descendantrecipe
+{"descendantDescription":{"baseMaterial":{"materialFiltering":{"backdropScale":0.050000000000000003,"saturation":1.8999999999999999,"luminanceValues":[0.29999999999999999,0.5,1,0.65000000000000002]}}},"ancestorRecipe":"folderLight"}
+== folderLight.materialrecipe
+{"materialSettingsVersion":2,"baseMaterial":{"materialFiltering":{"brightness":0.12,"backdropScale":0.125,"blurRadius":30,"luminanceAmount":0.5,"blurAtEnd":true,"saturation":1.8,"luminanceValues":[0.29999999999999999,0.5,1,0.77000000000000002]}}}
+== folderLightSimplified.materialrecipe
+{"baseMaterial":{"materialFiltering":{"backdropScale":1,"colorMatrix":{"m33":0.926014,"m25":0.55449999999999999,"m21":-0.193915,"m13":-0.073548000000000002,"m42":0.35220000000000001,"m34":0,"m22":0.61906700000000003,"m14":0,"m43":0.068400000000000002,"m35":0.55449999999999999,"m31":-0.194519,"m23":-0.074151999999999996,"m15":0.55449999999999999,"m44":1,"m11":0.80594900000000003,"m32":-0.38049500000000003,"m24":0,"m45":-0.59999999999999998,"m12":-0.38140099999999999,"m41":0.1794}}},"materialSettingsVersion":2}
+== homeScreenOverlay-iPad.materialrecipe
+{"baseMaterial":{"tinting":{"tintAlpha":0.25,"tintColor":{"white":0,"alpha":1}},"materialFiltering":{"backdropScale":0.40000000000000002,"zoom":0.01,"blurRadius":15}},"materialSettingsVersion":2}
+== homeScreenOverlay.materialrecipe
+{"baseMaterial":{"tinting":{"tintAlpha":0.25,"tintColor":{"white":0,"alpha":1}},"materialFiltering":{"backdropScale":0.25,"zoom":0.050000000000000003,"blurRadius":30}},"materialSettingsVersion":2}
+== homeScreenOverlayLibrary-iPad.descendantrecipe
+{"descendantDescription":{"baseMaterial":{"materialFiltering":{"zoom":0.02}}},"ancestorRecipe":"homeScreenOverlay-iPad"}
+== homeScreenOverlayLibrarySearch-iPad.descendantrecipe
+{"descendantDescription":{"baseMaterial":{"materialFiltering":{"brightness":-0.025000000000000001,"blurRadius":30}}},"ancestorRecipe":"homeScreenOverlayLibrary-iPad"}
+== homeScreenOverlayLibrarySearch.descendantrecipe
+{"descendantDescription":{"baseMaterial":{"materialFiltering":{"brightness":-0.025000000000000001}}},"ancestorRecipe":"homeScreenOverlay"}
+== knowledgeBackgroundDarkZoomed.descendantrecipe
+{"descendantDescription":{"baseMaterial":{"materialFiltering":{"zoom":0.050000000000000003}}},"ancestorRecipe":"knowledgeBackgroundDark"}
+== knowledgeBackgroundZoomed.descendantrecipe
+{"descendantDescription":{"baseMaterial":{"materialFiltering":{"zoom":0.050000000000000003}}},"ancestorRecipe":"knowledgeBackground"}
+== personDetailBackground-iPad.materialrecipe
+{"baseMaterial":{"materialFiltering":{"blurAtEnd":true,"blurRadius":10}},"materialSettingsVersion":2}
+== personDetailBackground.materialrecipe
+{"baseMaterial":{"materialFiltering":{"blurAtEnd":true,"blurRadius":7}},"materialSettingsVersion":2}
+== stackConfigurationBackground.materialrecipe
+{"baseMaterial":{"materialFiltering":{"backdropScale":0.25,"blurAtEnd":true,"blurRadius":20}},"materialSettingsVersion":2}
+== stackConfigurationForeground.materialrecipe
+{"baseMaterial":{"materialFiltering":{"saturation":1.2,"blurAtEnd":true,"blurRadius":35,"backdropScale":0.20000000000000001}},"materialSettingsVersion":2}
+== widgetConfigurationBackground.materialrecipe
+{"baseMaterial":{"materialFiltering":{"blurAtEnd":true,"blurRadius":10}},"materialSettingsVersion":2}
+== dockDark.materialrecipe
+{"materialSettingsVersion":2,"baseMaterial":{"materialFiltering":{"saturation":1.6000000000000001,"luminanceValues":[0.28999999999999998,-0.20000000000000001,0.375,0.65000000000000002],"luminanceAmount":0.5,"blurAtEnd":true,"blurRadius":30,"backdropScale":0.25}}}
+== dockLight.materialrecipe
+{"materialSettingsVersion":2,"baseMaterial":{"materialFiltering":{"brightness":0.080000000000000002,"backdropScale":0.25,"blurRadius":30,"luminanceAmount":0.5,"blurAtEnd":true,"saturation":1.8,"luminanceValues":[0.29999999999999999,0.5,1,0.77000000000000002]}}}

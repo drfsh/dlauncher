@@ -1,0 +1,17 @@
+.gradle/
+.kotlin/
+build/
+app/build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+
+# Xiaomi's launcher, only there to look things up, and everything made from it
+*.apk
+ios-mod/out/
+
+# keys
+ios-mod/keystore/
+*.jks
+*.keystore

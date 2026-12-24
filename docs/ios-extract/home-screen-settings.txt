@@ -1,0 +1,287 @@
+SBHHomeScreenSettings.iconAnimationSettings.reducedMotionSettings.centralAnimationSettings: SPRING m=8 k=1560 c=600 -> resp=0.4499 dr=2.6854
+SBHHomeScreenSettings.iconAnimationSettings.unlockSettings.appHeadStart = 0.15
+SBHHomeScreenSettings.iconAnimationSettings.unlockSettings.preferCenterOfIconGrid = 0
+SBHHomeScreenSettings.iconAnimationSettings.unlockSettings.centerRowCoordinate = 2.5
+SBHHomeScreenSettings.iconAnimationSettings.unlockSettings.distanceEffect = 1
+SBHHomeScreenSettings.iconAnimationSettings.unlockSettings.firstHopIncrement = 2
+SBHHomeScreenSettings.iconAnimationSettings.unlockSettings.hopIncrementAcceleration = -1
+SBHHomeScreenSettings.iconAnimationSettings.unlockSettings.dockMass = 5
+SBHHomeScreenSettings.iconAnimationSettings.unlockSettings.zoomViewBelowIcons = 1
+SBHHomeScreenSettings.iconAnimationSettings.unlockSettings.labelAlphaWithZoom = 1
+SBHHomeScreenSettings.iconAnimationSettings.unlockSettings.appZoomSettings: SPRING m=20 k=1000 c=200 -> resp=0.8886 dr=0.7071
+SBHHomeScreenSettings.iconAnimationSettings.unlockSettings.appFadeSettings: CURVE dur=0.45 curve=65536 cp=(0.00,0.00) (0.00,0.00)
+SBHHomeScreenSettings.iconAnimationSettings.unlockSettings.centralAnimationSettings: SPRING m=2 k=600 c=700 -> resp=0.3628 dr=10.1036
+SBHHomeScreenSettings.iconAnimationSettings.centerLaunchSettings.appHeadStart = -0.1
+SBHHomeScreenSettings.iconAnimationSettings.centerLaunchSettings.preferCenterOfIconGrid = 0
+SBHHomeScreenSettings.iconAnimationSettings.centerLaunchSettings.centerRowCoordinate = 2.5
+SBHHomeScreenSettings.iconAnimationSettings.centerLaunchSettings.distanceEffect = 0
+SBHHomeScreenSettings.iconAnimationSettings.centerLaunchSettings.firstHopIncrement = 0
+SBHHomeScreenSettings.iconAnimationSettings.centerLaunchSettings.hopIncrementAcceleration = 0
+SBHHomeScreenSettings.iconAnimationSettings.centerLaunchSettings.dockMass = 1
+SBHHomeScreenSettings.iconAnimationSettings.centerLaunchSettings.zoomViewBelowIcons = 0
+SBHHomeScreenSettings.iconAnimationSettings.centerLaunchSettings.labelAlphaWithZoom = 1
+SBHHomeScreenSettings.iconAnimationSettings.centerLaunchSettings.appZoomSettings: SPRING m=2.5 k=1100 c=500 -> resp=0.2995 dr=4.7673
+SBHHomeScreenSettings.iconAnimationSettings.centerLaunchSettings.appFadeSettings: CURVE dur=0.3 curve=65536 cp=(0.00,0.00) (0.00,0.00)
+SBHHomeScreenSettings.iconAnimationSettings.centerLaunchSettings.centralAnimationSettings: SPRING m=2.1 k=1100 c=500 -> resp=0.2745 dr=5.2016
+SBHHomeScreenSettings.iconAnimationSettings.centerSuspendSettings.appHeadStart = 0.15
+SBHHomeScreenSettings.iconAnimationSettings.centerSuspendSettings.preferCenterOfIconGrid = 0
+SBHHomeScreenSettings.iconAnimationSettings.centerSuspendSettings.centerRowCoordinate = 2.5
+SBHHomeScreenSettings.iconAnimationSettings.centerSuspendSettings.distanceEffect = 1
+SBHHomeScreenSettings.iconAnimationSettings.centerSuspendSettings.firstHopIncrement = 2
+SBHHomeScreenSettings.iconAnimationSettings.centerSuspendSettings.hopIncrementAcceleration = -1
+SBHHomeScreenSettings.iconAnimationSettings.centerSuspendSettings.dockMass = 5
+SBHHomeScreenSettings.iconAnimationSettings.centerSuspendSettings.zoomViewBelowIcons = 0
+SBHHomeScreenSettings.iconAnimationSettings.centerSuspendSettings.labelAlphaWithZoom = 1
+SBHHomeScreenSettings.iconAnimationSettings.centerSuspendSettings.appZoomSettings: SPRING m=20 k=1000 c=200 -> resp=0.8886 dr=0.7071
+SBHHomeScreenSettings.iconAnimationSettings.centerSuspendSettings.appFadeSettings: CURVE dur=0.45 curve=65536 cp=(0.00,0.00) (0.00,0.00)
+SBHHomeScreenSettings.iconAnimationSettings.centerSuspendSettings.centralAnimationSettings: SPRING m=2 k=600 c=700 -> resp=0.3628 dr=10.1036
+SBHHomeScreenSettings.iconAnimationSettings.centerAcceleratedSuspendSettings.appHeadStart = 0.15
+SBHHomeScreenSettings.iconAnimationSettings.centerAcceleratedSuspendSettings.preferCenterOfIconGrid = 0
+SBHHomeScreenSettings.iconAnimationSettings.centerAcceleratedSuspendSettings.centerRowCoordinate = 2.5
+SBHHomeScreenSettings.iconAnimationSettings.centerAcceleratedSuspendSettings.distanceEffect = 1
+SBHHomeScreenSettings.iconAnimationSettings.centerAcceleratedSuspendSettings.firstHopIncrement = 2
+SBHHomeScreenSettings.iconAnimationSettings.centerAcceleratedSuspendSettings.hopIncrementAcceleration = -1
+SBHHomeScreenSettings.iconAnimationSettings.centerAcceleratedSuspendSettings.dockMass = 5
+SBHHomeScreenSettings.iconAnimationSettings.centerAcceleratedSuspendSettings.zoomViewBelowIcons = 0
+SBHHomeScreenSettings.iconAnimationSettings.centerAcceleratedSuspendSettings.labelAlphaWithZoom = 1
+SBHHomeScreenSettings.iconAnimationSettings.centerAcceleratedSuspendSettings.appZoomSettings: SPRING m=20 k=1000 c=200 -> resp=0.8886 dr=0.7071
+SBHHomeScreenSettings.iconAnimationSettings.centerAcceleratedSuspendSettings.appFadeSettings: CURVE dur=0.3 curve=65536 cp=(0.00,0.00) (0.00,0.00) delay=0.15
+SBHHomeScreenSettings.iconAnimationSettings.centerAcceleratedSuspendSettings.centralAnimationSettings: SPRING m=2 k=600 c=700 -> resp=0.3628 dr=10.1036
+SBHHomeScreenSettings.iconAnimationSettings.crossfadeLaunchSettings.appSnapshotCornerRadiusSettings: CURVE dur=0.25 curve=196608
+SBHHomeScreenSettings.iconAnimationSettings.crossfadeLaunchSettings.morphWithZoom = 0
+SBHHomeScreenSettings.iconAnimationSettings.crossfadeLaunchSettings.crossfadeWithZoom = 0
+SBHHomeScreenSettings.iconAnimationSettings.crossfadeLaunchSettings.fadesIconGrid = 1
+SBHHomeScreenSettings.iconAnimationSettings.crossfadeLaunchSettings.labelAlphaWithZoom = 0
+SBHHomeScreenSettings.iconAnimationSettings.crossfadeLaunchSettings.morphSettings: SPRING m=2.5 k=2000 c=500 -> resp=0.2221 dr=3.5355
+SBHHomeScreenSettings.iconAnimationSettings.crossfadeLaunchSettings.outerFolderFadeSettings: CURVE dur=0.4 curve=0
+SBHHomeScreenSettings.iconAnimationSettings.crossfadeLaunchSettings.crossfadeSettings: CURVE dur=0.125 curve=65537
+SBHHomeScreenSettings.iconAnimationSettings.crossfadeLaunchSettings.iconGridFadeSettings: CURVE dur=0.3 curve=0
+SBHHomeScreenSettings.iconAnimationSettings.crossfadeLaunchSettings.centralAnimationSettings: SPRING m=2.5 k=1500 c=500 -> resp=0.2565 dr=4.0825
+SBHHomeScreenSettings.iconAnimationSettings.crossfadeSuspendSettings.appSnapshotCornerRadiusSettings: CURVE dur=0.25 curve=196608
+SBHHomeScreenSettings.iconAnimationSettings.crossfadeSuspendSettings.morphWithZoom = 0
+SBHHomeScreenSettings.iconAnimationSettings.crossfadeSuspendSettings.crossfadeWithZoom = 0
+SBHHomeScreenSettings.iconAnimationSettings.crossfadeSuspendSettings.fadesIconGrid = 1
+SBHHomeScreenSettings.iconAnimationSettings.crossfadeSuspendSettings.labelAlphaWithZoom = 0
+SBHHomeScreenSettings.iconAnimationSettings.crossfadeSuspendSettings.morphSettings: SPRING m=2.5 k=1500 c=500 -> resp=0.2565 dr=4.0825
+SBHHomeScreenSettings.iconAnimationSettings.crossfadeSuspendSettings.outerFolderFadeSettings: CURVE dur=0.3 curve=65536 cp=(0.00,0.00) (0.00,0.00) delay=0.1
+SBHHomeScreenSettings.iconAnimationSettings.crossfadeSuspendSettings.crossfadeSettings: SPRING m=2.5 k=2000 c=500 -> resp=0.2221 dr=3.5355
+SBHHomeScreenSettings.iconAnimationSettings.crossfadeSuspendSettings.iconGridFadeSettings: SPRING m=2.5 k=2000 c=500 -> resp=0.2221 dr=3.5355
+SBHHomeScreenSettings.iconAnimationSettings.crossfadeSuspendSettings.centralAnimationSettings: SPRING m=2.5 k=2000 c=500 -> resp=0.2221 dr=3.5355
+SBHHomeScreenSettings.iconAnimationSettings.crossfadeAcceleratedSuspendSettings.appSnapshotCornerRadiusSettings: SPRING m=2.5 k=3410.24 c=184.668 -> resp=0.1701 dr=1.0000 delay=0.15
+SBHHomeScreenSettings.iconAnimationSettings.crossfadeAcceleratedSuspendSettings.morphWithZoom = 1
+SBHHomeScreenSettings.iconAnimationSettings.crossfadeAcceleratedSuspendSettings.crossfadeWithZoom = 0
+SBHHomeScreenSettings.iconAnimationSettings.crossfadeAcceleratedSuspendSettings.fadesIconGrid = 1
+SBHHomeScreenSettings.iconAnimationSettings.crossfadeAcceleratedSuspendSettings.labelAlphaWithZoom = 0
+SBHHomeScreenSettings.iconAnimationSettings.crossfadeAcceleratedSuspendSettings.morphSettings: SPRING m=2.5 k=2000 c=500 -> resp=0.2221 dr=3.5355
+SBHHomeScreenSettings.iconAnimationSettings.crossfadeAcceleratedSuspendSettings.outerFolderFadeSettings: CURVE dur=0.3 curve=65536 cp=(0.00,0.00) (0.00,0.00) delay=0.1
+SBHHomeScreenSettings.iconAnimationSettings.crossfadeAcceleratedSuspendSettings.crossfadeSettings: SPRING m=2.5 k=3410.24 c=184.668 -> resp=0.1701 dr=1.0000 delay=0.15
+SBHHomeScreenSettings.iconAnimationSettings.crossfadeAcceleratedSuspendSettings.iconGridFadeSettings: SPRING m=2.5 k=3410.24 c=184.668 -> resp=0.1701 dr=1.0000 delay=0.15
+SBHHomeScreenSettings.iconAnimationSettings.crossfadeAcceleratedSuspendSettings.centralAnimationSettings: SPRING m=2.5 k=2000 c=500 -> resp=0.2221 dr=3.5355
+SBHHomeScreenSettings.iconAnimationSettings.maxAppSuspendHintProgress = 0.05
+SBHHomeScreenSettings.iconAnimationSettings.maxAppLaunchWallpaperScale = 1.1
+SBHHomeScreenSettings.iconAnimationSettings.maxFolderCloseHintProgress = 0.1
+SBHHomeScreenSettings.iconAnimationSettings.folderOpenSettings.innerFolderFadeSettings: CURVE dur=0.3 curve=65536 cp=(0.00,0.00) (0.00,0.00) delay=0.1
+SBHHomeScreenSettings.iconAnimationSettings.folderOpenSettings.outerFolderFadeSettings: CURVE dur=0.4 curve=65536 cp=(0.00,0.00) (0.00,0.00)
+SBHHomeScreenSettings.iconAnimationSettings.folderOpenSettings.crossfadeWithZoom = 0
+SBHHomeScreenSettings.iconAnimationSettings.folderOpenSettings.fadesIconGrid = 0
+SBHHomeScreenSettings.iconAnimationSettings.folderOpenSettings.labelAlphaWithZoom = 0
+SBHHomeScreenSettings.iconAnimationSettings.folderOpenSettings.crossfadeSettings: CURVE dur=0.125 curve=65537
+SBHHomeScreenSettings.iconAnimationSettings.folderOpenSettings.iconGridFadeSettings: CURVE dur=0.3 curve=0
+SBHHomeScreenSettings.iconAnimationSettings.folderOpenSettings.centralAnimationSettings: SPRING m=1 k=341.51 c=36.96 -> resp=0.3400 dr=1.0000
+SBHHomeScreenSettings.iconAnimationSettings.folderCloseSettings.innerFolderFadeSettings: CURVE dur=0.2 curve=131072
+SBHHomeScreenSettings.iconAnimationSettings.folderCloseSettings.outerFolderFadeSettings: CURVE dur=0.3 curve=65536 cp=(0.00,0.00) (0.00,0.00) delay=0.15
+SBHHomeScreenSettings.iconAnimationSettings.folderCloseSettings.crossfadeWithZoom = 0
+SBHHomeScreenSettings.iconAnimationSettings.folderCloseSettings.fadesIconGrid = 0
+SBHHomeScreenSettings.iconAnimationSettings.folderCloseSettings.labelAlphaWithZoom = 0
+SBHHomeScreenSettings.iconAnimationSettings.folderCloseSettings.crossfadeSettings: SPRING m=2.5 k=2000 c=500 -> resp=0.2221 dr=3.5355
+SBHHomeScreenSettings.iconAnimationSettings.folderCloseSettings.iconGridFadeSettings: CURVE dur=0.3 curve=0
+SBHHomeScreenSettings.iconAnimationSettings.folderCloseSettings.centralAnimationSettings: SPRING m=1 k=341.51 c=36.96 -> resp=0.3400 dr=1.0000
+SBHHomeScreenSettings.iconAnimationSettings.libraryPodOpenSettings.innerFolderEdgeZoomSettings: SPRING m=1 k=246.74 c=31.42 -> resp=0.4000 dr=1.0001
+SBHHomeScreenSettings.iconAnimationSettings.libraryPodOpenSettings.innerFolderCenterZoomSettings: SPRING m=1 k=246.74 c=31.42 -> resp=0.4000 dr=1.0001 delay=0.05
+SBHHomeScreenSettings.iconAnimationSettings.libraryPodOpenSettings.innerFolderFadeSettings: CURVE dur=0.3 curve=65536 cp=(0.00,0.00) (0.00,0.00) delay=0.1
+SBHHomeScreenSettings.iconAnimationSettings.libraryPodOpenSettings.outerFolderFadeSettings: CURVE dur=0.2 curve=65536 cp=(0.00,0.00) (0.00,0.00)
+SBHHomeScreenSettings.iconAnimationSettings.libraryPodOpenSettings.crossfadeWithZoom = 0
+SBHHomeScreenSettings.iconAnimationSettings.libraryPodOpenSettings.fadesIconGrid = 0
+SBHHomeScreenSettings.iconAnimationSettings.libraryPodOpenSettings.labelAlphaWithZoom = 0
+SBHHomeScreenSettings.iconAnimationSettings.libraryPodOpenSettings.crossfadeSettings: CURVE dur=0.2 curve=65536 cp=(0.00,0.00) (0.00,0.00)
+SBHHomeScreenSettings.iconAnimationSettings.libraryPodOpenSettings.iconGridFadeSettings: CURVE dur=0.3 curve=0
+SBHHomeScreenSettings.iconAnimationSettings.libraryPodOpenSettings.centralAnimationSettings: SPRING m=1 k=157.91 c=25.13 -> resp=0.5000 dr=0.9999
+SBHHomeScreenSettings.iconAnimationSettings.libraryPodCloseSettings.innerFolderEdgeZoomSettings: SPRING m=1 k=246.74 c=31.42 -> resp=0.4000 dr=1.0001 delay=0.05
+SBHHomeScreenSettings.iconAnimationSettings.libraryPodCloseSettings.innerFolderCenterZoomSettings: SPRING m=1 k=246.74 c=31.42 -> resp=0.4000 dr=1.0001
+SBHHomeScreenSettings.iconAnimationSettings.libraryPodCloseSettings.innerFolderFadeSettings: CURVE dur=0.2 curve=131072
+SBHHomeScreenSettings.iconAnimationSettings.libraryPodCloseSettings.outerFolderFadeSettings: CURVE dur=0.2 curve=65536 cp=(0.00,0.00) (0.00,0.00) delay=0.1
+SBHHomeScreenSettings.iconAnimationSettings.libraryPodCloseSettings.crossfadeWithZoom = 0
+SBHHomeScreenSettings.iconAnimationSettings.libraryPodCloseSettings.fadesIconGrid = 0
+SBHHomeScreenSettings.iconAnimationSettings.libraryPodCloseSettings.labelAlphaWithZoom = 0
+SBHHomeScreenSettings.iconAnimationSettings.libraryPodCloseSettings.crossfadeSettings: CURVE dur=0.2 curve=65536 cp=(0.00,0.00) (0.00,0.00)
+SBHHomeScreenSettings.iconAnimationSettings.libraryPodCloseSettings.iconGridFadeSettings: CURVE dur=0.3 curve=0
+SBHHomeScreenSettings.iconAnimationSettings.libraryPodCloseSettings.centralAnimationSettings: SPRING m=1 k=157.91 c=25.13 -> resp=0.5000 dr=0.9999 delay=0.025
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveOpenSettings.interPodWaveDelay = 0.02
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveOpenSettings.upperPodRelativeCrossfadeDuration = 0.1
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveOpenSettings.upperPodRelativeStackAlphaDuration = 0.2
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveOpenSettings.relativeBackgroundDuration = 0.475
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveOpenSettings.relativeSearchDuration = 0.475
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveOpenSettings.searchScale = 0.945
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveOpenSettings.podRelativeFadeDelay = 0
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveOpenSettings.labelAlphaWithZoom = 1
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveOpenSettings.podFadeSettings: SPRING m=1 k=885.288 c=59.5076 -> resp=0.2112 dr=1.0000 v0=10
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveOpenSettings.zEffectControlPoint1Settings.x = 0.304
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveOpenSettings.zEffectControlPoint1Settings.y = 0.523
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveOpenSettings.zEffectControlPoint1Settings.pointValue = (0.30,0.52)
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveOpenSettings.zEffectControlPoint2Settings.x = 0.742
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveOpenSettings.zEffectControlPoint2Settings.y = 0.73
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveOpenSettings.zEffectControlPoint2Settings.pointValue = (0.74,0.73)
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveOpenSettings.retargetedMassSettings.lowerBoundFactor = 1.25
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveOpenSettings.retargetedMassSettings.upperBoundFactor = 1
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveOpenSettings.retargetedStiffnessSettings.lowerBoundFactor = 0.5
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveOpenSettings.retargetedStiffnessSettings.upperBoundFactor = 1
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveOpenSettings.retargetedInitialVelocitySettings.lowerBoundFactor = 0.25
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveOpenSettings.retargetedInitialVelocitySettings.upperBoundFactor = 1
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveOpenSettings.retargetedBasicDurationSettings.lowerBoundFactor = 1
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveOpenSettings.retargetedBasicDurationSettings.upperBoundFactor = 1
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveOpenSettings.centralAnimationSettings: SPRING m=1 k=323.401 c=28.78 -> resp=0.3494 dr=0.8002 v0=10
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveCloseSettings.interPodWaveDelay = 0.02
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveCloseSettings.upperPodRelativeCrossfadeDuration = 0.9
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveCloseSettings.upperPodRelativeStackAlphaDuration = 0.49
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveCloseSettings.relativeBackgroundDuration = 0.655
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveCloseSettings.relativeSearchDuration = 0.3275
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveCloseSettings.searchScale = 0.945
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveCloseSettings.podRelativeFadeDelay = 0.1
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveCloseSettings.labelAlphaWithZoom = 1
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveCloseSettings.podFadeSettings: SPRING m=1 k=885.288 c=59.5076 -> resp=0.2112 dr=1.0000 v0=8
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveCloseSettings.zEffectControlPoint1Settings.x = 0.42
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveCloseSettings.zEffectControlPoint1Settings.y = 0.352
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveCloseSettings.zEffectControlPoint1Settings.pointValue = (0.42,0.35)
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveCloseSettings.zEffectControlPoint2Settings.x = 0.76
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveCloseSettings.zEffectControlPoint2Settings.y = 0.542
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveCloseSettings.zEffectControlPoint2Settings.pointValue = (0.76,0.54)
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveCloseSettings.retargetedMassSettings.lowerBoundFactor = 0.925
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveCloseSettings.retargetedMassSettings.upperBoundFactor = 0.25
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveCloseSettings.retargetedStiffnessSettings.lowerBoundFactor = 0.75
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveCloseSettings.retargetedStiffnessSettings.upperBoundFactor = 2.5
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveCloseSettings.retargetedInitialVelocitySettings.lowerBoundFactor = 0.25
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveCloseSettings.retargetedInitialVelocitySettings.upperBoundFactor = 1
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveCloseSettings.retargetedBasicDurationSettings.lowerBoundFactor = 1
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveCloseSettings.retargetedBasicDurationSettings.upperBoundFactor = 1
+SBHHomeScreenSettings.iconAnimationSettings.libraryWaveCloseSettings.centralAnimationSettings: SPRING m=1 k=298.542 c=29.7188 -> resp=0.3636 dr=0.8600 v0=8
+SBHHomeScreenSettings.iconAnimationSettings.libraryIndicatorIconSettings.pod1Scale = 0.93
+SBHHomeScreenSettings.iconAnimationSettings.libraryIndicatorIconSettings.pod2Scale = 0.9075
+SBHHomeScreenSettings.iconAnimationSettings.libraryIndicatorIconSettings.pod3Scale = 0.87
+SBHHomeScreenSettings.iconAnimationSettings.libraryIndicatorIconSettings.pod1AnimationSettings: FLUID dr=0.4 resp=0.5 trackingDampingRatio=0.86 trackingResponse=0.15 behaviorType=1 deceleration=0.998
+SBHHomeScreenSettings.iconAnimationSettings.libraryIndicatorIconSettings.pod2AnimationSettings: FLUID dr=0.6 resp=0.4 trackingDampingRatio=0.86 trackingResponse=0.15 behaviorType=1 deceleration=0.998
+SBHHomeScreenSettings.iconAnimationSettings.libraryIndicatorIconSettings.pod3AnimationSettings: FLUID dr=0.8 resp=0.3 trackingDampingRatio=0.86 trackingResponse=0.15 behaviorType=1 deceleration=0.998
+SBHHomeScreenSettings.iconSettings.suppressJitter = 0
+SBHHomeScreenSettings.iconSettings.iconHitboxPaddingX = 10
+SBHHomeScreenSettings.iconSettings.iconHitboxPaddingY = 10
+SBHHomeScreenSettings.folderSettings.allowNestedFolders = 0
+SBHHomeScreenSettings.folderSettings.pinchToClose = 0
+SBHHomeScreenSettings.folderSettings.minPinchScale = 0.8
+SBHHomeScreenSettings.folderSettings.animatesPageScrubbing = 0
+SBHHomeScreenSettings.iconEditingSettings.resetHomeScreenLayoutOutlet = nil
+SBHHomeScreenSettings.iconEditingSettings.showDragPlatterIconBorder = 0
+SBHHomeScreenSettings.iconEditingSettings.editingLiftDelay = 0.1
+SBHHomeScreenSettings.iconEditingSettings.longPressToEditDuration = 0.5
+SBHHomeScreenSettings.iconEditingSettings.waitForPause = 0
+SBHHomeScreenSettings.iconEditingSettings.defaultPauseDuration = 0
+SBHHomeScreenSettings.iconEditingSettings.fastEditingPauseDuration = 0
+SBHHomeScreenSettings.iconEditingSettings.defaultSpringDampingRatio = 0.85
+SBHHomeScreenSettings.iconEditingSettings.defaultSpringDuration = 0.67
+SBHHomeScreenSettings.iconEditingSettings.clusterFastestDuration = 0.67
+SBHHomeScreenSettings.iconEditingSettings.clusterSlowestDuration = 0.85
+SBHHomeScreenSettings.iconEditingSettings.clusterMiddleFastDuration = 0.77
+SBHHomeScreenSettings.iconEditingSettings.clusterMiddleSlowDuration = 0.82
+SBHHomeScreenSettings.iconEditingSettings.overrideAnimationType = -1
+SBHHomeScreenSettings.appLibrarySettings.minimumNumberOfIconsToShowSectionHeaderInDeweySearch = 75
+SBHHomeScreenSettings.appLibrarySettings.criticalDismissalThresholdDurationFactor = 0
+SBHHomeScreenSettings.appLibrarySettings.minimumVelocityForSwipeToDismiss = 450
+SBHHomeScreenSettings.appLibrarySettings.minimumTranslationFractionForSwipeToDismiss = 0.25
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.pullTransitionAnimationSettings: FLUID dr=0.8 resp=0.47 trackingDampingRatio=0.92 trackingResponse=0.08 behaviorType=2 deceleration=0.998
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.pullTransitionDistance = 24
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.pullTransitionActivationThreshold = 75
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.pullTransitionRubberbandThreshold = 24
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.pullGestureBeganFromTopLeeway = 24
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.backgroundBlurInteractiveTransitionDistance = 150
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.backgroundBlurStartThreshold = 0
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.backgroundBlurEndThreshold = 0.75
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.backgroundUnblurStartThreshold = 1
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.backgroundUnblurEndThreshold = 0
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.searchContentFadeInteractiveTransitionDistance = 150
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.searchContentFadeInStartThreshold = 0.1
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.searchContentFadeInEndThreshold = 1
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.searchContentFadeOutStartThreshold = 1
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.searchContentFadeOutEndThreshold = 0.5
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.searchAffordanceBackgroundMaterialFadeInteractiveTransitionDistance = 150
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.searchAffordanceBackgroundMaterialFadeStartThreshold = 0
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.searchAffordanceBackgroundMaterialFadeEndThreshold = 0.1
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.searchAffordanceContentFadeStartThreshold = 0
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.searchAffordanceContentFadeEndThreshold = 0.6
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.searchBarContentFadeStartThreshold = 0.4
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.searchBarContentFadeEndThreshold = 1
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.scalesSearchAffordanceContentWhileFading = 1
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.searchAffordanceTransformStartThreshold = 0
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.searchAffordanceTransformEndThreshold = 150
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.searchAffordanceMaxScaleX = 1.2
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.searchAffordanceMaxScaleY = 1.23
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.searchAffordanceScaleRubberbandingRange = 0.15
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.searchAffordanceMaxOffset = 75
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.searchAffordanceOffsetRubberbandingRange = 0
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.searchAffordanceTransientFadeInThreshold = 0.5
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.allowsKeyboardWhileInteractive = 1
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.allowsKeyboardWhileInteractiveWithoutSearchAffordance = 0
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.interactiveKeyboardPresentationThreshold = 75
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.interactiveKeyboardPresentationOffset = 0
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.keyboardFollowsSpotlightContent = 1
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.appIconsFollowTranslation = 1
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.allowsVelocityInjection = 1
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.injectsVelocityOnlyForShortSwipes = 1
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.shortSwipeMaximumPercentageOfExpectedVelocity = 0.15
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.injectedPercentageOfGestureVelocity = 1
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.keyboardInjectedVelocityPercentage = 0
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.injectsVelocityForNonInteractiveTransitions = 0
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.injectedVelocityForNonInteractiveTransitions = 3000
+SBHHomeScreenSettings.homeScreenPullToSearchSettings.keyboardInjectedVelocityPercentageForNonInteractiveTransitions = 0
+SBHHomeScreenSettings.libraryPullToSearchSettings.pullTransitionAnimationSettings: FLUID dr=1 resp=0.4698 trackingDampingRatio=0.92 trackingResponse=0.08 behaviorType=2 deceleration=0.998
+SBHHomeScreenSettings.libraryPullToSearchSettings.pullTransitionDistance = 100
+SBHHomeScreenSettings.libraryPullToSearchSettings.pullTransitionActivationThreshold = 0.5
+SBHHomeScreenSettings.libraryPullToSearchSettings.pullTransitionRubberbandThreshold = 24
+SBHHomeScreenSettings.libraryPullToSearchSettings.pullGestureBeganFromTopLeeway = 100
+SBHHomeScreenSettings.libraryPullToSearchSettings.backgroundBlurInteractiveTransitionDistance = 150
+SBHHomeScreenSettings.libraryPullToSearchSettings.backgroundBlurStartThreshold = 0
+SBHHomeScreenSettings.libraryPullToSearchSettings.backgroundBlurEndThreshold = 0.75
+SBHHomeScreenSettings.libraryPullToSearchSettings.backgroundUnblurStartThreshold = 1
+SBHHomeScreenSettings.libraryPullToSearchSettings.backgroundUnblurEndThreshold = 0
+SBHHomeScreenSettings.libraryPullToSearchSettings.searchContentFadeInteractiveTransitionDistance = 150
+SBHHomeScreenSettings.libraryPullToSearchSettings.searchContentFadeInStartThreshold = 0.1
+SBHHomeScreenSettings.libraryPullToSearchSettings.searchContentFadeInEndThreshold = 1
+SBHHomeScreenSettings.libraryPullToSearchSettings.searchContentFadeOutStartThreshold = 1
+SBHHomeScreenSettings.libraryPullToSearchSettings.searchContentFadeOutEndThreshold = 0.5
+SBHHomeScreenSettings.libraryPullToSearchSettings.searchAffordanceBackgroundMaterialFadeInteractiveTransitionDistance = 150
+SBHHomeScreenSettings.libraryPullToSearchSettings.searchAffordanceBackgroundMaterialFadeStartThreshold = 0
+SBHHomeScreenSettings.libraryPullToSearchSettings.searchAffordanceBackgroundMaterialFadeEndThreshold = 0.1
+SBHHomeScreenSettings.libraryPullToSearchSettings.searchAffordanceContentFadeStartThreshold = 0
+SBHHomeScreenSettings.libraryPullToSearchSettings.searchAffordanceContentFadeEndThreshold = 0.6
+SBHHomeScreenSettings.libraryPullToSearchSettings.searchBarContentFadeStartThreshold = 0.4
+SBHHomeScreenSettings.libraryPullToSearchSettings.searchBarContentFadeEndThreshold = 1
+SBHHomeScreenSettings.libraryPullToSearchSettings.scalesSearchAffordanceContentWhileFading = 1
+SBHHomeScreenSettings.libraryPullToSearchSettings.searchAffordanceTransformStartThreshold = 0
+SBHHomeScreenSettings.libraryPullToSearchSettings.searchAffordanceTransformEndThreshold = 150
+SBHHomeScreenSettings.libraryPullToSearchSettings.searchAffordanceMaxScaleX = 1.2
+SBHHomeScreenSettings.libraryPullToSearchSettings.searchAffordanceMaxScaleY = 1.23
+SBHHomeScreenSettings.libraryPullToSearchSettings.searchAffordanceScaleRubberbandingRange = 0.15
+SBHHomeScreenSettings.libraryPullToSearchSettings.searchAffordanceMaxOffset = 75
+SBHHomeScreenSettings.libraryPullToSearchSettings.searchAffordanceOffsetRubberbandingRange = 0
+SBHHomeScreenSettings.libraryPullToSearchSettings.searchAffordanceTransientFadeInThreshold = 0.5
+SBHHomeScreenSettings.libraryPullToSearchSettings.allowsKeyboardWhileInteractive = 1
+SBHHomeScreenSettings.libraryPullToSearchSettings.allowsKeyboardWhileInteractiveWithoutSearchAffordance = 0
+SBHHomeScreenSettings.libraryPullToSearchSettings.interactiveKeyboardPresentationThreshold = 75
+SBHHomeScreenSettings.libraryPullToSearchSettings.interactiveKeyboardPresentationOffset = 0
+SBHHomeScreenSettings.libraryPullToSearchSettings.keyboardFollowsSpotlightContent = 1
+SBHHomeScreenSettings.libraryPullToSearchSettings.appIconsFollowTranslation = 1
+SBHHomeScreenSettings.libraryPullToSearchSettings.allowsVelocityInjection = 1
+SBHHomeScreenSettings.libraryPullToSearchSettings.injectsVelocityOnlyForShortSwipes = 1
+SBHHomeScreenSettings.libraryPullToSearchSettings.shortSwipeMaximumPercentageOfExpectedVelocity = 0.15
+SBHHomeScreenSettings.libraryPullToSearchSettings.injectedPercentageOfGestureVelocity = 1
+SBHHomeScreenSettings.libraryPullToSearchSettings.keyboardInjectedVelocityPercentage = 0
+SBHHomeScreenSettings.libraryPullToSearchSettings.injectsVelocityForNonInteractiveTransitions = 0
+SBHHomeScreenSettings.libraryPullToSearchSettings.injectedVelocityForNonInteractiveTransitions = 3000
+SBHHomeScreenSettings.libraryPullToSearchSettings.keyboardInjectedVelocityPercentageForNonInteractiveTransitions = 0
