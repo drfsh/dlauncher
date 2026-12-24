@@ -1,0 +1,1 @@
+package t.probe; public class Eyes extends android.accessibilityservice.AccessibilityService { @Override public void onAccessibilityEvent(android.view.accessibility.AccessibilityEvent e) {} @Override public void onInterrupt() {} }

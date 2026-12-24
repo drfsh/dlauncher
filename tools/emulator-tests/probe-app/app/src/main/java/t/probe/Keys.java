@@ -1,0 +1,1 @@
+package t.probe; public class Keys extends android.inputmethodservice.InputMethodService { @Override public android.view.View onCreateInputView() { android.widget.TextView t = new android.widget.TextView(this); t.setText("keys"); return t; } }

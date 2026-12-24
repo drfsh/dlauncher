@@ -93,6 +93,7 @@ class TopBar(val s: EdgeService, private val wm: WindowManager, val w: Int, val 
     private val power = object : BroadcastReceiver() {
         override fun onReceive(c: Context?, i: Intent) {
             if (on) crown.charge(signals.now.battery)
+            s.lookSoon(1500)
         }
     }
 
@@ -452,6 +453,9 @@ class TopBar(val s: EdgeService, private val wm: WindowManager, val w: Int, val 
     /** The phone's own controls, or its menu for switching off. */
     fun system(controls: Boolean) {
         main.removeCallbacks(away)
+        // what may have come under our page goes now: once the page has gone, sweeping would take what is opened here
+        if (stolen && !controls) s.performGlobalAction(AccessibilityService.GLOBAL_ACTION_DISMISS_NOTIFICATION_SHADE)
+        stolen = false
         main.postDelayed({
             s.performGlobalAction(if (controls) AccessibilityService.GLOBAL_ACTION_QUICK_SETTINGS else AccessibilityService.GLOBAL_ACTION_POWER_DIALOG)
         }, 250)

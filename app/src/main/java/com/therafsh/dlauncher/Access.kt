@@ -40,6 +40,9 @@ object Access {
     /** The iPhone's island, Control Center and Notification Center need Android 13. */
     val topPossible get() = Build.VERSION.SDK_INT >= 33
 
+    /** May a computer give commands? */
+    fun debugging(c: Context) = Settings.Global.getInt(c.contentResolver, Settings.Global.ADB_ENABLED, 0) == 1
+
     /** The phone's own status bar can be looked at from Android 14 on, and only then ours may take its place. */
     val barPossible get() = Build.VERSION.SDK_INT >= 34
 

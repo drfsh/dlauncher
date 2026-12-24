@@ -716,10 +716,14 @@ class EdgeService : AccessibilityService() {
         })
     }
 
-    private val looks = Runnable { if (connected && upright && !locked) shootBar() }
+    private val looks: Runnable = Runnable {
+        if (connected && upright && !locked) shootBar()
+        // while a computer is connected its command can come at any time, and nothing tells about it
+        if (top?.on == true && top?.signals?.now?.plugged == true && Access.debugging(this)) lookSoon(3000)
+    }
 
     /** Has a command from the computer taken the phone's own signs away, or given them back? */
-    private fun lookSoon(ms: Long) {
+    fun lookSoon(ms: Long) {
         main.removeCallbacks(looks)
         main.postDelayed(looks, ms)
     }

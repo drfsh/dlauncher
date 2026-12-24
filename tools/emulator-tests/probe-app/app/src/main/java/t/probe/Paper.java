@@ -1,0 +1,1 @@
+package t.probe; public class Paper extends android.service.wallpaper.WallpaperService { @Override public Engine onCreateEngine() { return new Engine() { @Override public void onSurfaceCreated(android.view.SurfaceHolder h) { super.onSurfaceCreated(h); android.graphics.Canvas c = h.lockCanvas(); if (c != null) { c.drawColor(0xff208040); h.unlockCanvasAndPost(c); } } }; } }

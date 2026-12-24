@@ -15,3 +15,6 @@ ios-mod/out/
 ios-mod/keystore/
 *.jks
 *.keystore
+
+# results of the emulator tests
+tools/emulator-tests/out/
