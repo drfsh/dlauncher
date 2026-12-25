@@ -423,13 +423,13 @@ class Glass(private val owner: View, private val look: GlassLook? = null) {
             m.postTranslate(-pos[0], -pos[1])
             fill.shader.setLocalMatrix(m)
             fill.alpha = (alpha * 255).toInt()
-            c.drawPath(path, fill)
+            shape(c, path, bounds, radius, fill)
         }
         val tc = if (b == null) fallbackTint(owner.context) else if (tintColor == NONE) defaultTint() else tintColor
         if (Color.alpha(tc) > 0) {
             tint.color = tc
             tint.alpha = (Color.alpha(tc) * alpha).toInt()
-            c.drawPath(path, tint)
+            shape(c, path, bounds, radius, tint)
         }
         if (rimAlpha > 0f) {
             if (rimFor != bounds) {
@@ -442,9 +442,13 @@ class Glass(private val owner: View, private val look: GlassLook? = null) {
             }
             rim.strokeWidth = Ui.dp(1f)
             rim.alpha = (255 * alpha * rimAlpha).toInt()
-            c.drawPath(path, rim)
+            shape(c, path, bounds, radius, rim)
         }
     }
+
+    /** A path costs the phone far more than a round rectangle, whose corners are only a little less smooth. */
+    private fun shape(c: Canvas, path: Path, bounds: RectF, radius: Float, p: Paint) =
+        if (Saver.noGlass) c.drawRoundRect(bounds, radius, radius, p) else c.drawPath(path, p)
 
     private fun seen(c: Canvas) {
         if (!c.isHardwareAccelerated) return
@@ -490,6 +494,7 @@ class Glass(private val owner: View, private val look: GlassLook? = null) {
         }
         var scene: View? = null
             set(v) {
+                field?.viewTreeObserver?.removeOnPreDrawListener(follower)
                 field = v
                 for (g in shown) g.listed = false
                 shown.clear()

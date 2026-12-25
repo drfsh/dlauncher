@@ -55,7 +55,7 @@ class FolderView(private val act: MainActivity, private val home: Home) : FrameL
 
     /** The panel as part of the home screen behind it, for [MainActivity]; null while no folder shows. */
     val pane: FolderPane? get() = if (visibility == View.VISIBLE) glass else null
-    val glass = if (GlassLook.drawable) FolderPane() else null
+    val glass = if (Saver.deepGlass) FolderPane() else null
     /** How blurred the home screen is behind the folder, in points. */
     val blur: Float
         get() = if (visibility == View.VISIBLE) (IosSpec.FOLDER_BLUR_MIN + (IosSpec.FOLDER_BACKDROP.blur - IosSpec.FOLDER_BLUR_MIN) * veil.value).coerceAtLeast(0f) else 0f
@@ -291,6 +291,9 @@ class FolderView(private val act: MainActivity, private val home: Home) : FrameL
     /** `adb shell setprop log.tag.dl.folder VERBOSE` writes the numbers of every frame into the log. */
     private var trace = false
 
+    /** The home screen behind it without the glass: what is not blurred has to be darker, or the folder's name cannot be read. */
+    val plainShade get() = if (Saver.noBlur) 0xBE000000.toInt() else IosSpec.FOLDER_BACKDROP.tint
+
     private fun tint() = Color.alpha(IosSpec.FOLDER_BACKDROP.tint) / 255f
 
     /** What the panel's glass makes of the wallpaper's colour [c]. */
@@ -420,11 +423,13 @@ class FolderView(private val act: MainActivity, private val home: Home) : FrameL
     override fun onDraw(canvas: Canvas) {
         val p = progress.value
         if (glass == null) {
-            // before Android 13: shade and panel as simple layers over the blurred home screen
-            plain.color = Ui.withAlpha(IosSpec.FOLDER_BACKDROP.tint, tint() * Ui.clamp01(veil.value))
-            canvas.drawRect(0f, 0f, width.toFloat(), height.toFloat(), plain)
+            // before Android 13, or with Save Battery: shade and panel as simple layers over the home screen
+            plain.color = Ui.withAlpha(plainShade, Color.alpha(plainShade) / 255f * Ui.clamp01(veil.value))
+            // for a picture [HomeShots] puts it under the icons
+            if (!HomeShots.still) canvas.drawRect(0f, 0f, width.toFloat(), height.toFloat(), plain)
             Ui.continuous(panel, Ui.lerp(m.icon * IosSpec.ICON_CORNER, m.folderCorner, fade), path)
-            plain.color = 0x24FFFFFF
+            // sharp icons must not show through it
+            plain.color = if (Saver.noBlur) Color.argb((0xF0 * Ui.clamp01(fade)).toInt().coerceAtLeast(0x24), 0x5C, 0x5C, 0x62) else 0x24FFFFFF
             canvas.drawPath(path, plain)
             plain.style = Paint.Style.STROKE
             plain.strokeWidth = Ui.pt(0.7f)

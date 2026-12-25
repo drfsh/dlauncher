@@ -36,10 +36,48 @@ object Prefs {
         get() = sp.getFloat("slowmo", 1f)
         set(v) = sp.edit().putFloat("slowmo", v).apply()
 
-    /** The iPhone's island, Control Center and Notification Center at the top of the screen; still a trial. */
+    /** The iPhone's clock and icons, Control Center and Notification Center at the top of the screen; still a trial. */
     var top: Boolean
         get() = sp.getBoolean("top", false)
-        set(v) = sp.edit().putBoolean("top", v).apply()
+        // the island must not go along, see there
+        set(v) = sp.edit().putBoolean("island", island).putBoolean("top", v).apply()
+
+    /** The black island round the camera, with or without the rest. Up to 0.7 there was one switch for both. */
+    var island: Boolean
+        get() = sp.getBoolean("island", top)
+        set(v) = sp.edit().putBoolean("island", v).apply()
+    var shape: Shape
+        get() = Shape(sp.getFloat("island_w", TopBar.WIDE), sp.getFloat("island_h", TopBar.HIGH), sp.getFloat("island_x", 0f), sp.getFloat("island_y", 0f))
+        set(v) = sp.edit().putFloat("island_w", v.w).putFloat("island_h", v.h).putFloat("island_x", v.x).putFloat("island_y", v.y).apply()
+
+    /** The round arrow that comes with the finger when it swipes in from a side, see [BackHint]. */
+    var backHint: Boolean
+        get() = sp.getBoolean("back_hint", true)
+        set(v) = sp.edit().putBoolean("back_hint", v).apply()
+
+    /** An app that is thrown out of the switcher really ends, see [Closer]. */
+    var closing: Boolean
+        get() = sp.getBoolean("closing", true)
+        set(v) = sp.edit().putBoolean("closing", v).apply()
+
+    /** [Saver.OFF], [Saver.ON] or [Saver.WITH_PHONE]. */
+    var saver: Int
+        get() = sp.getInt("saver", Saver.OFF)
+        set(v) = sp.edit().putInt("saver", v).apply()
+    /** What is left out then, the bits of [Saver]. */
+    var saverParts: Int
+        get() = sp.getInt("saver_parts", Saver.ALL)
+        set(v) = sp.edit().putInt("saver_parts", v).apply()
+
+    /** HyperOS's three buttons at the bottom stay away while the gestures are on. */
+    var noButtons: Boolean
+        get() = sp.getBoolean("no_buttons", true)
+        set(v) = sp.edit().putBoolean("no_buttons", v).apply()
+
+    /** [SetupService] has paired dLauncher, and the gesture process does not know it yet: 1, or 2 when the phone's own signs are hidden as well. */
+    var paired: Int
+        get() = sp.getInt("paired", 0)
+        set(v) = sp.edit().putInt("paired", v).apply()
 
     /** The battery beside the island shows its number. */
     var percent: Boolean

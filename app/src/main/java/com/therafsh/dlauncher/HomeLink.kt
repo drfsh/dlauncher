@@ -14,6 +14,7 @@ import android.os.Looper
 import android.os.Message
 import android.os.Messenger
 import android.os.RemoteException
+import android.os.SystemClock
 
 /** The words between the launcher and the gesture process ([EdgeService]). */
 object Link {
@@ -37,6 +38,8 @@ object Link {
     const val LET_GO = 9
     /** arg1: 1 when the phone's own status bar shows nothing, 0 when its signs are there. */
     const val BARE = 10
+    /** arg1: how it stands with the way to the phone's adb, see [BarKeeper]. */
+    const val BAR = 27
 
     // to the gesture process
     const val WALL = 11
@@ -63,6 +66,11 @@ object Link {
     const val SOON = 24
     /** Has the phone's own status bar changed? The answer is [BARE], if it has. */
     const val LOOK = 25
+    /** arg1: 1 when the phone's own signs shall go, 0 when they shall come back, 2 and 3 the same, but pair with the phone's adb first;
+     * 4: pair and set everything up; 5 and 6: [SetupService] has done that, with 6 the signs are gone too; 7: are we still paired? */
+    const val SIGNS = 26
+    /** Another size or place for the island, while a finger is still choosing it; [CONFIG] tells it for good. */
+    const val SHAPE = 28
 
     /** Marks the home intent that a swipe sends: the launcher stays as it is. */
     const val SWIPE = "dlauncher.swipe"
@@ -90,6 +98,10 @@ object Gestures {
                 out = m.replyTo
                 Guard.there()
                 config()
+                if (Prefs.paired != 0) {
+                    send(Link.SIGNS, 4 + Prefs.paired)
+                    Prefs.paired = 0
+                }
                 Apps.tellPack()
                 front(act?.isFront == true)
                 act?.shots?.wall()
@@ -110,14 +122,54 @@ object Gestures {
             Link.LET_GO -> act?.letGo(m.arg1 / 1e5, m.arg2 / 1e3)
             Link.SNAPPED -> act?.copy?.taken(m.data.picture("shot"), m.arg1 == 1)
             Link.BARE -> bare = m.arg1 == 1
+            Link.BAR -> bar = m.arg1
         }
     }
 
+    /** How it stands with the way to the phone's adb, see [BarKeeper]; null: there is none. */
+    var bar: Int? = null
+        private set
+
+    fun signs(hide: Boolean) = send(Link.SIGNS, if (hide) 1 else 0)
+
+    fun pair(hide: Boolean) = send(Link.SIGNS, if (hide) 2 else 3)
+
+    /** Pairs, and lets the phone give everything that dLauncher needs. */
+    fun setUp() = send(Link.SIGNS, 4)
+
+    /** Asks whether the phone's adb still knows dLauncher; the answer changes [bar]. */
+    fun check() = send(Link.SIGNS, 7)
+
     fun look() = send(Link.LOOK)
+
+    /**
+     * Switches the gesture service off. Without it nobody draws the iPhone's signs, so the phone gets its own back first; that
+     * takes a moment, and Wi-Fi. [then] hears whether they are there.
+     */
+    fun leave(c: Context, then: (Boolean) -> Unit) {
+        val end = SystemClock.uptimeMillis() + 12_000
+        val hidden = bare == true
+        fun off() {
+            NavKeeper.service(c, false)
+            if (NavKeeper.isHome(c)) NavKeeper.buttons(c)
+            then(!hidden || bare == false)
+        }
+        if (!hidden || BarKeeper.mustPair(bar)) return off()
+        config(false)
+        val wait = object : Runnable {
+            override fun run() {
+                if (bare == false || out == null || SystemClock.uptimeMillis() > end || bar == BarKeeper.NO_WIFI) return off()
+                look()
+                main.postDelayed(this, 300)
+            }
+        }
+        main.postDelayed(wait, 300)
+    }
 
     fun lost() {
         out = null
         bare = null
+        bar = null
         go(false)
         act?.letGo(1.0, 0.0)
     }
@@ -133,11 +185,21 @@ object Gestures {
         }
     }
 
-    fun config() = send(Link.CONFIG) { 
+    fun config(top: Boolean = Prefs.top) = send(Link.CONFIG) {
         putFloat("slow", Prefs.slowmo)
-        putBoolean("top", Prefs.top)
+        putInt("saver", Prefs.saver)
+        putInt("saverParts", Prefs.saverParts)
+        putBoolean("top", top)
+        putBoolean("island", Prefs.island)
+        Prefs.shape.put(this)
+        putBoolean("backHint", Prefs.backHint)
+        putBoolean("buttons", !Prefs.noButtons)
+        putBoolean("closing", Prefs.closing)
         putBoolean("percent", Prefs.percent)
     }
+
+    /** The island follows the finger that chooses its size. */
+    fun shape(q: Shape) = send(Link.SHAPE) { q.put(this) }
 
     /** [anew]: other apps are there now, so the same pack can give other pictures. */
     fun icons(mark: String, anew: Boolean) = send(Link.ICONS, if (anew) 1 else 0) { putString("mark", mark) }

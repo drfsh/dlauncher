@@ -72,7 +72,7 @@ class AppLibrary(private val act: MainActivity, private val home: Home) : FrameL
     private val finder = Finder()
     private val bar = Bar()
     private val shelf = Shelf()
-    private val edge = if (GlassLook.drawable) ScrollEdge(GlassLook.FIELD) else null
+    private val edge = if (Saver.deepGlass) ScrollEdge(GlassLook.FIELD) else null
 
     init {
         clipChildren = false
@@ -174,8 +174,10 @@ class AppLibrary(private val act: MainActivity, private val home: Home) : FrameL
     private fun underBar() {
         val s = search.value
         val r = (Ui.pt(IosSpec.LIBRARY_SEARCH_BLUR * s) - 0.5f) / 0.57735f
+        // not blurred they would be in the way of the list
+        podScroll.alpha = if (Saver.noBlur) 1f - Ui.clamp01(s) else 1f
         podScroll.setRenderEffect(when {
-            r >= 1f -> {
+            r >= 1f && !Saver.noBlur -> {
                 val d = 1f - IosSpec.LIBRARY_SEARCH_DIM * s
                 RenderEffect.createColorFilterEffect(ColorMatrixColorFilter(ColorMatrix().apply { setScale(d, d, d, 1f) }),
                     RenderEffect.createBlurEffect(r, r, Shader.TileMode.DECAL))
@@ -610,7 +612,7 @@ class AppLibrary(private val act: MainActivity, private val home: Home) : FrameL
         private val scroll = Scroller()
         private val sheet = Sheet()
         private val small = words(17f, Letters.SEMIBOLD, centred = true)
-        private val edge = if (GlassLook.drawable) ScrollEdge(null) else null
+        private val edge = if (Saver.deepGlass) ScrollEdge(null) else null
 
         // the flight: everything 0 closed, 1 open
         private val zoom = Spr(0.0).tune(IosSpec.LIBRARY_POD.first.toDouble(), IosSpec.LIBRARY_POD.second.toDouble())
@@ -912,7 +914,7 @@ class AppLibrary(private val act: MainActivity, private val home: Home) : FrameL
         private val rows = Rows()
         private val letters = words(11f, Letters.SEMIBOLD, centred = true)
         private var apps: List<AppInfo> = emptyList()
-        private val edge = if (GlassLook.drawable) ScrollEdge(null) else null
+        private val edge = if (Saver.deepGlass) ScrollEdge(null) else null
         private val index = ('A'..'Z').map { it.toString() } + "#"
         private val all get() = bar.query.text.isNullOrBlank()
 

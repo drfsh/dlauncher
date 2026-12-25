@@ -82,7 +82,8 @@ class GlassLook(
         /** The sheet with the notifications on its way: nothing but a lens at its edge. */
         val SHEET = Face(1f, 0f, 0f, CLEAR_LIGHT.rim, 0.5f)
 
-        val drawable = Build.VERSION.SDK_INT >= 33
+        /** The phone can draw it and [Saver] lets it. Views ask when they are built, so the launcher is built anew after a change. */
+        val drawable get() = Build.VERSION.SDK_INT >= 33 && !Saver.noGlass
     }
 }
 

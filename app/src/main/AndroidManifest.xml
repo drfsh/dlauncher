@@ -14,8 +14,15 @@
     <uses-permission android:name="android.permission.READ_BASIC_PHONE_STATE" />
     <!-- keeps the three buttons of HyperOS away; only a computer can grant it, see NavKeeper -->
     <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
+    <!-- only to talk to the adb of this phone itself (AdbLink); Android has no smaller permission for that -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- the setup without a computer: its notification takes the pairing code, see SetupService -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <!-- the brightness and the rotation lock in Control Center; the user has to allow it -->
     <uses-permission android:name="android.permission.WRITE_SETTINGS" />
+    <!-- a new version of dLauncher itself, see Updater; the user has to allow it -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <!-- shows the phone's timers -->
     <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
 
@@ -64,6 +71,17 @@
         </activity>
 
         <activity
+            android:name=".SaverActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Settings"
+            android:taskAffinity="com.therafsh.dlauncher.settings" />
+        <activity
+            android:name=".IslandActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Settings"
+            android:taskAffinity="com.therafsh.dlauncher.settings" />
+
+        <activity
             android:name=".SetupActivity"
             android:exported="false"
             android:theme="@style/Theme.Settings"
@@ -96,6 +114,13 @@
         </service>
         <service
             android:name=".HomeLink"
+            android:exported="false" />
+        <service
+            android:name=".SetupService"
+            android:exported="false"
+            android:foregroundServiceType="shortService" />
+        <receiver
+            android:name=".UpdateReceiver"
             android:exported="false" />
     </application>
 </manifest>

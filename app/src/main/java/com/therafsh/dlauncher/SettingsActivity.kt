@@ -31,10 +31,15 @@ class SettingsActivity : TablePage() {
 
         gestures()
         topBar()
+        group(null, "Less blur, glass and motion, for a longer battery. You choose what to leave out.") {
+            link("Save Battery", when (Prefs.saver) { Saver.ON -> "On"; Saver.WITH_PHONE -> "Automatic"; else -> "Off" }, secondary) {
+                startActivity(Intent(this@SettingsActivity, SaverActivity::class.java))
+            }
+        }
 
         val speeds = listOf(1f to "Normal (1×)", 1.5f to "1.5× slower", 2f to "2× slower", 4f to "4× slower", 10f to "10× slower")
         group("ANIMATION SPEED", "Every spring and fade is stretched in time, so the iOS motion can be watched slowly.") {
-            speeds.forEach { (v, t) -> check(t, Prefs.slowmo == v) { Prefs.slowmo = v; Motion.slowmo = v; rebuild() } }
+            speeds.forEach { (v, t) -> check(t, Prefs.slowmo == v) { Prefs.slowmo = v; Motion.slowmo = v * Saver.pace; rebuild() } }
         }
 
         val gestures = NavKeeper.serviceOn(this)
@@ -90,6 +95,10 @@ class SettingsActivity : TablePage() {
             }
         }
 
+        group(null, "Install new versions from here, not from a file manager: then Android leaves the gesture service on.") {
+            row("Install New Version…", Ui.BLUE) { update() }
+        }
+
         root.addView(text("Springs, materials and geometry were measured from iOS 26.5 SpringBoard.\nVersion " +
             packageManager.getPackageInfo(packageName, 0).versionName, 13f, secondary, Letters.REGULAR).apply {
             gravity = Gravity.CENTER
@@ -105,7 +114,32 @@ class SettingsActivity : TablePage() {
         val on = NavKeeper.serviceOn(this)
         group("IPHONE GESTURES", "Swipe up from the bottom edge to go home, hold for the app switcher, swipe along the edge " +
             "to the app beside, swipe in from a side to go back.") {
-            row(if (on) "Gestures are on" else "Turn On in Accessibility…", if (on) secondary else Ui.BLUE) { Access.openService(this@SettingsActivity) }
+            if (NavKeeper.allowed(this@SettingsActivity)) {
+                switch("iPhone Gestures", on) { if (it) NavKeeper.service(this@SettingsActivity, true) else leave() }
+                if (on && NavKeeper.isXiaomi(this@SettingsActivity)) switch("Hide the Bottom Buttons", Prefs.noButtons) {
+                    Prefs.noButtons = it
+                    Gestures.config()
+                }
+                if (on) switch("Arrow When Going Back", Prefs.backHint) {
+                    Prefs.backHint = it
+                    Gestures.config()
+                }
+            } else if (on) row("Gestures are on", secondary) { Access.openService(this@SettingsActivity) }
+            else row("Set Up…", Ui.BLUE) { setup() }
+        }
+        group(null, "An app that you throw out of the app switcher ends, its music too. With this off it only loses its card and goes on in the background.") {
+            if (Access.given(this@SettingsActivity, Access.CLOSING)) switch("Really Close Apps", Prefs.closing) {
+                Prefs.closing = it
+                Gestures.config()
+            } else link("Really Close Apps", "Not allowed yet", Ui.RED) { setup() }
+        }
+    }
+
+    private fun leave() {
+        if (Gestures.bare == true) toast("One moment…")
+        Gestures.leave(applicationContext) { signs ->
+            if (!signs) toast("The phone's own clock comes back after a restart")
+            if (!isDestroyed) rebuild()
         }
     }
 
@@ -115,33 +149,97 @@ class SettingsActivity : TablePage() {
         val serves = NavKeeper.serviceOn(this)
         val reads = Notices.granted(this)
         val writes = Settings.System.canWrite(this)
-        group("TOP BAR AND NOTIFICATIONS (TRIAL)", "Pull down on the right of the island for Control Center, anywhere else for Notification Center. While this is on, " +
-            "new notifications come as the iPhone's banner instead of the phone's own.") {
-            switch("Dynamic Island", Prefs.top) {
+        // what is fine needs no row; it stands on the setup page
+        fun Group.needs() {
+            if (!serves) row("Needs the iPhone Gestures", secondary) {}
+            if (!reads) row("Allow Notification Access…", Ui.BLUE) { Access.openNotices(this@SettingsActivity) }
+        }
+        group("TOP OF THE SCREEN (TRIAL)", "The black island round the camera, with the music and the charging in it. Without it everything else stays.") {
+            switch("Dynamic Island", Prefs.island) {
+                Prefs.island = it
+                Gestures.config()
+                rebuild()
+            }
+            if (Prefs.island) {
+                link("Size and Position", if (Prefs.shape == Shape()) "iPhone" else "Custom", secondary) {
+                    startActivity(Intent(this@SettingsActivity, IslandActivity::class.java))
+                }
+                needs()
+            }
+        }
+        group(null, "The iPhone's clock and icons, Control Center (pull down at the top right), Notification Center (anywhere else at the top) and " +
+            "its banners for new notifications. Without it the phone's own come back.") {
+            switch("iPhone Top Bar", Prefs.top) {
                 Prefs.top = it
                 Gestures.config()
                 rebuild()
             }
             if (Prefs.top) {
-                if (!serves) row("Turn On the Gesture Service…", Ui.BLUE) { Access.openService(this@SettingsActivity) }
-                row(if (reads) "Notifications can be shown" else "Allow Notification Access…", if (reads) secondary else Ui.BLUE) {
-                    Access.openNotices(this@SettingsActivity)
-                }
-                row(if (writes) "Brightness and rotation can be changed" else "Allow Changing Brightness and Rotation…", if (writes) secondary else Ui.BLUE) {
-                    Access.openSystem(this@SettingsActivity)
-                }
+                if (!Prefs.island) needs()
+                if (!writes) row("Allow Changing Brightness and Rotation…", Ui.BLUE) { Access.openSystem(this@SettingsActivity) }
                 Gestures.bare?.let { bare ->
-                    row(if (bare) "The phone's own clock and icons are hidden" else "Hide the Phone's Own Clock and Icons…", if (bare) secondary else Ui.BLUE) { setup() }
+                    if (!bare && !NavKeeper.isHome(this@SettingsActivity)) row("The phone's own clock goes when dLauncher is your Home app", secondary) {}
+                    else if (Gestures.bar != null && NavKeeper.allowed(this@SettingsActivity) && Access.developer(this@SettingsActivity)) signs(bare)
+                    else row(if (bare) "The phone's own clock and icons are hidden" else "Hide the Phone's Own Clock and Icons…", if (bare) secondary else Ui.BLUE) { setup() }
                     if (bare) switch("Battery Percentage", Prefs.percent) {
                         Prefs.percent = it
                         Gestures.config()
                     }
                 }
-            } else if (Gestures.bare == true) row("Bring the Phone's Own Clock and Icons Back…", Ui.RED) { setup() }
+            } else if (Gestures.bare == true) row("Bring the Phone's Own Clock and Icons Back…", Ui.RED) {
+                // after a pairing it happens by itself, unless there was no Wi-Fi
+                if (BarKeeper.mustPair(Gestures.bar)) setup() else Gestures.signs(false)
+            }
         }
     }
 
+    /** Without a computer, over the phone's own wireless debugging, see [BarKeeper]. */
+    private fun Group.signs(bare: Boolean) {
+        val state = Gestures.bar
+        switch("Hide the Phone's Clock and Icons", bare) { if (BarKeeper.mustPair(state)) pair(it) else Gestures.signs(it) }
+        when (state) {
+            BarKeeper.WORKING -> "One moment…"
+            BarKeeper.NO_WIFI -> "Waits for Wi-Fi. After a restart the phone's own are back in any case."
+            BarKeeper.ASKING -> "Allow wireless debugging on this network"
+            BarKeeper.FAILED -> "Did not work. Is Wi-Fi on?"
+            BarKeeper.FORGOTTEN -> "Not paired with this phone any more"
+            BarKeeper.REFUSED -> "The phone did not give all permissions, see Setup and Permissions"
+            else -> null
+        }?.let { add(text(it, 15f, secondary, Letters.REGULAR).apply { setPadding(Ui.px(16f), Ui.px(12f), Ui.px(16f), Ui.px(12f)) }) }
+        if (state == BarKeeper.FORGOTTEN) row("Pair Again…", Ui.BLUE) { pair(bare) }
+        if (!BarKeeper.mustPair(state)) switch("Never Forget the Pairing", BarKeeper.forGood(this@SettingsActivity)) { if (it) keepPairing() else BarKeeper.forGood(this@SettingsActivity, false) }
+    }
+
+    private fun pair(hide: Boolean) = AlertDialog.Builder(this).setTitle("Pair Once")
+        .setMessage("Android takes this command only over debugging. Be on a Wi-Fi network you trust.\n\n1. On the page that opens, turn on Wireless debugging and allow the network, best with “Always allow”.\n" +
+            "2. Tap “Pair device with pairing code”.\n3. Type its six digits on the pad that comes at the top.\n\nFrom then on dLauncher turns wireless debugging on for a few seconds when it needs it, after every restart.")
+        .setPositiveButton("Continue") { _, _ ->
+            Gestures.pair(hide)
+            Access.openWireless(this)
+        }
+        .setNegativeButton("Cancel") { _, _ -> rebuild() }
+        .setOnCancelListener { rebuild() }.show()
+
+    private fun keepPairing() = AlertDialog.Builder(this).setTitle("Never Forget?")
+        .setMessage("Android forgets a pairing after seven days, and it has to be done again then. This turns that off for everything that may debug this phone, also for computers you have allowed.")
+        .setPositiveButton("Never Forget") { _, _ -> BarKeeper.forGood(this, true) }
+        .setNegativeButton("Cancel") { _, _ -> rebuild() }
+        .setOnCancelListener { rebuild() }.show()
+
     private fun setup() = startActivity(Intent(this, SetupActivity::class.java))
+
+    /** First Android has to allow dLauncher to install anything, once. */
+    @Suppress("DEPRECATION")
+    private fun update() = try {
+        if (packageManager.canRequestPackageInstalls()) chooseUpdate()
+        else startActivityForResult(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.fromParts("package", packageName, null)), 3)
+    } catch (e: Exception) {
+        toast("Allow dLauncher to install unknown apps in the phone's Settings")
+    }
+
+    /** Every kind of file: some apps do not say that theirs is an app. */
+    @Suppress("DEPRECATION")
+    private fun chooseUpdate() = startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), 4)
 
     private fun rebuild() = build()
 
@@ -149,19 +247,22 @@ class SettingsActivity : TablePage() {
 
     /** The gesture service looks at the phone's status bar, and its answer may change the page. */
     private val look = object : Runnable {
-        private var was = Gestures.bare
+        private var was: Any? = null
+        private fun state() = Triple(Gestures.bare, Gestures.bar, NavKeeper.serviceOn(this@SettingsActivity))
         override fun run() {
             Gestures.look()
-            if (Gestures.bare != was) {
-                was = Gestures.bare
-                rebuild()
-            }
+            val now = state()
+            // the page has just been built for the first one
+            val new = was != null && now != was
+            was = now
+            if (new) rebuild()
             main.postDelayed(this, 1000)
         }
     }
 
     override fun onResume() {
         super.onResume()
+        Gestures.check()
         main.post(look)
     }
 
@@ -200,5 +301,14 @@ class SettingsActivity : TablePage() {
                 }
             }.start()
         } else if (requestCode == 2) rebuild()
+        else if (requestCode == 3) {
+            if (packageManager.canRequestPackageInstalls()) chooseUpdate()
+        } else if (requestCode == 4 && resultCode == RESULT_OK) {
+            val uri = data?.data ?: return
+            Thread {
+                val wrong = Updater.install(applicationContext, uri)
+                if (wrong != null) runOnUiThread { toast(wrong) }
+            }.start()
+        }
     }
 }

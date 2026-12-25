@@ -95,7 +95,14 @@ class EdgeService : AccessibilityService() {
     /** The iPhone's island, Control Center and Notification Center; null while they are not wanted. */
     private var top: TopBar? = null
     private var topWanted = false
+    /** The island has a switch of its own. */
+    private var isle = false
+    private var shape = Shape()
+    @Volatile private var hints = true
+    /** Lives with the strips at the sides. */
+    private var hint: BackHint? = null
     private var number = true
+    private var signs: BarKeeper? = null
 
     /**
      * The phone's own status bar shows nothing at all, by a command from the computer (see [Access]): there our signs may
@@ -104,7 +111,7 @@ class EdgeService : AccessibilityService() {
     var bare: Boolean? = null
         private set
     /** Our signs are there now, in a window over everything. */
-    val ours get() = bare == true && top?.on == true
+    val ours get() = top?.let { it.ours && it.on } == true
 
     /**
      * Switched off and on in the middle of an update, the service is sometimes bound twice, and Android
@@ -147,7 +154,13 @@ class EdgeService : AccessibilityService() {
         keyguard = getSystemService(KeyguardManager::class.java)
         measure()
         topWanted = Prefs.top
+        isle = Prefs.island
+        shape = Prefs.shape
+        hints = Prefs.backHint
         number = Prefs.percent
+        Closer.wanted = Prefs.closing
+        slowmo = Prefs.slowmo
+        Saver.read(this)
         // the last time may have ended without a farewell
         Popups.back(this)
         IconPack.chosen = Prefs.iconPack
@@ -160,6 +173,7 @@ class EdgeService : AccessibilityService() {
         f.addAction(Intent.ACTION_SCREEN_ON)
         f.addAction(Intent.ACTION_USER_PRESENT)
         registerReceiver(screen, f)
+        registerReceiver(thrift, IntentFilter(PowerManager.ACTION_POWER_SAVE_MODE_CHANGED))
         val p = IntentFilter(Intent.ACTION_PACKAGE_REMOVED)
         p.addAction(Intent.ACTION_PACKAGE_REPLACED)
         p.addDataScheme("package")
@@ -169,6 +183,7 @@ class EdgeService : AccessibilityService() {
         keeper.start()
         bind()
         learnWindows()
+        if (Access.barPossible) signs = BarKeeper(this, wm).also { it.start(topWanted && keeper.isHome()) }
         update()
         Edge.log("connected ${w}x$h api ${Build.VERSION.SDK_INT} home=${keeper.isHome()}")
     }
@@ -177,7 +192,8 @@ class EdgeService : AccessibilityService() {
         main.removeCallbacks(cutOff)
         if (connected) {
             keeper.stop()
-            for (r in listOf(screen, packages, homes)) unregisterReceiver(r)
+            signs?.stop()
+            for (r in listOf(screen, thrift, packages, homes)) unregisterReceiver(r)
             try { unbindService(line) } catch (e: Exception) { }
             dropWindows()
         }
@@ -217,6 +233,42 @@ class EdgeService : AccessibilityService() {
         }
     }
 
+    private val thrift = object : BroadcastReceiver() {
+        override fun onReceive(c: Context?, i: Intent) {
+            if (Saver.look(this@EdgeService)) saved()
+        }
+    }
+
+    /** How long motion takes, as the settings have it; [Saver] can make it shorter. */
+    private var slowmo = 1f
+
+    private fun paced() {
+        val v = (slowmo * Saver.pace).toDouble().coerceIn(0.1, 500.0)
+        stage?.slow = v
+        top?.slow = v
+    }
+
+    /** [Saver] has changed: the windows want another rate, and what is kept was made for the other look. */
+    private fun saved() {
+        paced()
+        Edge.log("save battery: ${Saver.stamp} pace ${Saver.pace}")
+        stage?.let { s ->
+            s.scene.forget()
+            stageParams?.let { p ->
+                p.preferredRefreshRate = wantedRate()
+                try { wm.updateViewLayout(s, p) } catch (e: Exception) { }
+            }
+        }
+        top?.saver()
+        system.post { hint?.let { v -> onHint(v) { it.preferredRefreshRate = wantedRate() } } }
+    }
+
+    private inline fun onHint(v: BackHint, change: (LayoutParams) -> Unit) {
+        val p = v.layoutParams as? LayoutParams ?: return
+        change(p)
+        try { wm.updateViewLayout(v, p) } catch (e: Exception) { }
+    }
+
     private val packages = object : BroadcastReceiver() {
         override fun onReceive(c: Context?, i: Intent) {
             i.data?.schemeSpecificPart?.let { apps.forget(it, gone = i.action == Intent.ACTION_PACKAGE_REMOVED && !i.getBooleanExtra(Intent.EXTRA_REPLACING, false)) }
@@ -226,6 +278,8 @@ class EdgeService : AccessibilityService() {
     private val homes = object : BroadcastReceiver() {
         override fun onReceive(c: Context?, i: Intent) {
             keeper.apply()
+            // our own signs stand only while dLauncher is the home app
+            signs?.top(topWanted && keeper.isHome())
             update()
         }
     }
@@ -242,6 +296,7 @@ class EdgeService : AccessibilityService() {
             out = Messenger(b)
             tell(Link.HELLO)
             tellBare()
+            tellBar()
         }
 
         override fun onServiceDisconnected(n: ComponentName?) {
@@ -275,15 +330,21 @@ class EdgeService : AccessibilityService() {
         val s = stage
         when (m.what) {
             Link.CONFIG -> {
-                s?.slow = m.data.getFloat("slow", 1f).toDouble().coerceIn(0.1, 500.0)
+                slowmo = m.data.getFloat("slow", 1f)
+                if (Saver.set(this, m.data.getInt("saver"), m.data.getInt("saverParts", Saver.ALL))) saved() else paced()
                 topWanted = m.data.getBoolean("top")
                 number = m.data.getBoolean("percent", true)
-                if (topWanted != (top != null)) {
-                    if (topWanted) addTop() else dropTop()
-                    update()
-                }
-                top?.slow = s?.slow ?: 1.0
+                isle = m.data.getBoolean("island")
+                shape = Shape.of(m.data)
+                hints = m.data.getBoolean("backHint", true)
+                if ((topWanted || isle) != (top != null)) {
+                    if (top == null) addTop() else dropTop()
+                } else top?.wear(isle, topWanted, shape)
+                update()
                 top?.signals?.number = number
+                signs?.top(topWanted && keeper.isHome())
+                Closer.wanted = m.data.getBoolean("closing", true)
+                keeper.wanted = !m.data.getBoolean("buttons")
                 // the permission for it may have come a moment ago
                 keeper.apply()
             }
@@ -292,6 +353,8 @@ class EdgeService : AccessibilityService() {
                     homeFront = m.arg1 == 1
                     dye()
                 }
+                away = m.arg1 != 1
+                ownPage()
                 // the app that was opened covers the home screen, even if the news of its window is late or lost
                 if (m.arg1 == 2) s?.appeared(false)
                 if (!homeFront) checkLine()
@@ -303,8 +366,21 @@ class EdgeService : AccessibilityService() {
                 val anew = m.arg1 == 1
                 work.post { if (IconPack.use(this, mark, anew)) main.post { apps.repaint() } }
             }
+            Link.SHAPE -> {
+                shape = Shape.of(m.data)
+                top?.wear(isle, topWanted, shape)
+            }
             Link.SOON -> m.data.getString("key")?.let { apps.soon(it) }
             Link.LOOK -> shootBar()
+            Link.SIGNS -> signs?.let {
+                when (m.arg1) {
+                    0, 1 -> it.set(m.arg1 == 1)
+                    2, 3 -> it.pair(m.arg1 == 2)
+                    4 -> it.setUp(topWanted)
+                    5, 6 -> it.pairedThere(topWanted, m.arg1 == 6)
+                    7 -> it.look()
+                }
+            }
         }
         if (s == null || Build.VERSION.SDK_INT < 33) {
             if (m.what == Link.OPEN) tell(Link.STARTED, 0)
@@ -501,9 +577,21 @@ class EdgeService : AccessibilityService() {
                 main.post {
                     if (q.id !in pkgOf) pkgOf[q.id] = p
                     if (front == "" && p != packageName) front = p
+                    ownPage()
                 }
             }
         }
+    }
+
+    /** The launcher has said that the home screen is not in front. */
+    private var away = false
+
+    /** The service was switched on from dLauncher's own settings: that page is in front, although no window has come. */
+    private fun ownPage() {
+        if (front != "" || !away || homeFront || topApp()?.let { pkgOf[it.id] } != packageName) return
+        front = packageName
+        dye()
+        readSoon(120, 1200)
     }
 
     // ---- pictures ------------------------------------------------------------------------------------------------
@@ -752,6 +840,11 @@ class EdgeService : AccessibilityService() {
         if (now) readSoon(50) else lookSoon(400)
     }
 
+    /** dLauncher has got its permissions a moment ago. */
+    fun given() = keeper.apply()
+
+    fun tellBar() { signs?.let { tell(Link.BAR, it.state) } }
+
     private fun tellBare() = bare?.let { tell(Link.BARE, if (it) 1 else 0) }
 
     /** Our own bar as pictures: all white, white on the right only, white on the left only, all black. */
@@ -811,7 +904,7 @@ class EdgeService : AccessibilityService() {
     private val reader = Runnable { read() }
 
     private fun readSoon(vararg ms: Long) {
-        if (bare != true) return
+        if (top?.ours != true) return
         val now = SystemClock.uptimeMillis()
         for (t in ms) due.add(now + t)
         plan()
@@ -828,7 +921,7 @@ class EdgeService : AccessibilityService() {
         val now = SystemClock.uptimeMillis()
         // several at about the same time are one
         due.removeAll { it <= now + 100 }
-        if (Build.VERSION.SDK_INT < 34 || t == null || !t.on || bare != true || homeFront || t.crown.full) {
+        if (Build.VERSION.SDK_INT < 34 || t == null || !t.on || !t.ours || homeFront || t.crown.full) {
             due.clear()
             return
         }
@@ -842,7 +935,7 @@ class EdgeService : AccessibilityService() {
 
     private fun read(b: Bitmap, a: AppCard?) {
         val t = top
-        if (a == null || t == null || bare != true) return
+        if (a == null || t == null || !t.ours) return
         work.post {
             val light = t.light(b)
             main.post {
@@ -884,7 +977,7 @@ class EdgeService : AccessibilityService() {
 
     /** A finger was somewhere in the app: it may scroll, or show another page. While it comes again and again, now and then is enough. */
     private fun touched() {
-        if (bare != true || homeFront) return
+        if (top?.ours != true || homeFront) return
         val now = SystemClock.uptimeMillis()
         val first = maxOf(now + 400, shotAt + 1500)
         due.removeAll { it > first + 50 }
@@ -1098,6 +1191,8 @@ class EdgeService : AccessibilityService() {
         system.post {
             for (v in sides) try { wm.removeViewImmediate(v) } catch (e: Exception) { }
             sides.clear()
+            hint?.let { try { wm.removeViewImmediate(it) } catch (e: Exception) { } }
+            hint = null
         }
         dropTop()
         for (v in listOfNotNull(bottom, stage)) try { wm.removeViewImmediate(v) } catch (e: Exception) { }
@@ -1112,7 +1207,7 @@ class EdgeService : AccessibilityService() {
         dropWindows()
         if (Build.VERSION.SDK_INT >= 33) addStage()
         addStrips()
-        if (topWanted) addTop()
+        if (topWanted || isle) addTop()
         if (again) {
             tell(Link.HELLO)
             update()
@@ -1124,12 +1219,16 @@ class EdgeService : AccessibilityService() {
     /** How many pictures a second the screen can show. */
     fun fastest() = screenItself.supportedModes.maxOf { it.refreshRate }
 
+    /** For the windows in which something moves; 0 leaves it to the phone. */
+    fun wantedRate() = if (Saver.capped) 0f else fastest()
+
     /** Over the stage and the strips: added after them. */
     private fun addTop() {
         if (Build.VERSION.SDK_INT < 33 || top != null) return
         top = TopBar(this, wm, w, h).also {
             it.slow = stage?.slow ?: 1.0
             it.signals.number = number
+            it.wear(isle, topWanted, shape)
             it.start()
             it.bare()
         }
@@ -1154,7 +1253,7 @@ class EdgeService : AccessibilityService() {
         s.glass = d.getRoundedCorner(RoundedCorner.POSITION_TOP_LEFT)?.radius?.toFloat() ?: 0f
         s.visibility = View.GONE
         val p = params(w, h, Gravity.TOP or Gravity.LEFT, false, "stage")
-        p.preferredRefreshRate = d.supportedModes.maxOf { it.refreshRate }
+        p.preferredRefreshRate = wantedRate()
         stageParams = p
         stage = s
         wm.addView(s, p)
@@ -1173,6 +1272,15 @@ class EdgeService : AccessibilityService() {
                 sides.add(v)
             } catch (e: Exception) {
                 Edge.log("no strip at the side: $e")
+            }
+            try {
+                val v = BackHint(this) { stage?.slow ?: 1.0 }
+                val p = params(Ui.pt(BackHint.WIDE).toInt(), LayoutParams.MATCH_PARENT, Gravity.TOP or Gravity.LEFT, false, "back")
+                p.preferredRefreshRate = wantedRate()
+                wm.addView(v, p)
+                hint = v
+            } catch (e: Exception) {
+                Edge.log("no arrow for the way back: $e")
             }
         }
         placeStrips()
@@ -1211,10 +1319,13 @@ class EdgeService : AccessibilityService() {
         val on = keeper.isHome() && (!lock || over)
         bottom?.visibility = if (on) View.VISIBLE else View.GONE
         val beside = if (on && !homeFront) View.VISIBLE else View.GONE
-        system.post { for (v in sides) v.visibility = beside }
+        system.post {
+            for (v in sides) v.visibility = beside
+            if (beside != View.VISIBLE) hint?.drop(false)
+        }
         val t = top ?: return
         val was = t.guard
-        t.update(on && upright && !lock, bare == true && lock && upright && keeper.isHome() && power.isInteractive, !over)
+        t.update(on && upright && !lock, topWanted && bare == true && lock && upright && keeper.isHome() && power.isInteractive, !over)
         if (t.guard) {
             dye(!was)
             if (!was) for (ms in longArrayOf(400, 1500)) main.postDelayed({ readLock() }, ms)
@@ -1324,6 +1435,26 @@ class EdgeService : AccessibilityService() {
         private var x0 = 0f
         private var y0 = 0f
         private var armed = false
+        private var shows = false
+        /** It has been further away than a finger that taps, even if it has come back. */
+        private var went = false
+
+        /** The arrow comes with the finger, but not for a tap and not for one that goes up or down. */
+        private fun hint(d: Float, y: Float, along: Boolean) {
+            val v = hint ?: return
+            if (!shows) {
+                if (!hints || !along || d < Ui.pt(5f)) return
+                shows = true
+                val g = Gravity.TOP or if (left) Gravity.LEFT else Gravity.RIGHT
+                if ((v.layoutParams as LayoutParams).gravity != g) onHint(v) { it.gravity = g }
+            }
+            v.pull(left, maxOf(0f, d) / Ui.pt(1f), y / Ui.pt(1f), armed)
+        }
+
+        private fun away(back: Boolean) {
+            if (shows) hint?.drop(back)
+            shows = false
+        }
 
         override fun onTouchEvent(e: MotionEvent): Boolean {
             val d = if (left) e.rawX - x0 else x0 - e.rawX
@@ -1332,18 +1463,25 @@ class EdgeService : AccessibilityService() {
                     x0 = e.rawX
                     y0 = e.rawY
                     armed = false
+                    went = false
+                    away(false)
                 }
                 MotionEvent.ACTION_MOVE -> {
-                    val now = d > Ui.pt(26f) && abs(e.rawY - y0) < d * 1.6f
+                    val along = abs(e.rawY - y0) < d * 1.6f
+                    val now = d > Ui.pt(BackHint.ENOUGH) && along
                     if (now && !armed) performHapticFeedback(HapticFeedbackConstants.GESTURE_THRESHOLD_ACTIVATE)
                     armed = now
+                    if (abs(d) > Ui.pt(8f) || abs(e.rawY - y0) > Ui.pt(8f)) went = true
+                    hint(d, e.rawY, along)
                 }
+                MotionEvent.ACTION_CANCEL -> away(false)
                 MotionEvent.ACTION_UP -> {
                     val back = armed
+                    away(back)
                     val x = e.rawX
                     val y = e.rawY
                     val ms = e.eventTime - e.downTime
-                    if (back || abs(d) < Ui.pt(8f) && abs(y - y0) < Ui.pt(8f)) main.post {
+                    if (back || !went && abs(d) < Ui.pt(8f) && abs(y - y0) < Ui.pt(8f)) main.post {
                         if (!back) passOn(x, y, ms)
                         else if (stage?.onBack() != true) performGlobalAction(GLOBAL_ACTION_BACK)
                     }

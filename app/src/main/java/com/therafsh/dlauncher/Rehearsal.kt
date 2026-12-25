@@ -14,6 +14,7 @@ import android.graphics.Shader
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.InsetDrawable
+import android.os.Build
 import android.text.TextPaint
 import android.view.View
 
@@ -165,6 +166,6 @@ class Rehearsal(act: MainActivity, private val done: () -> Unit) : View(act) {
         /** The lines of a small sign are thinner than a pixel. */
         private val SIZES = floatArrayOf(1f, 0.83f, 0.2f)
         /** The programs last as long as the process. */
-        var over = !GlassLook.drawable
+        var over = Build.VERSION.SDK_INT < 33
     }
 }

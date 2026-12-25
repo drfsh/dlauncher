@@ -123,17 +123,23 @@ class Stage(private val svc: EdgeService, private val w: Int, private val h: Int
             last = 0
             return
         }
+        if (Saver.early(now, last)) return run()
         val real = if (last == 0L) 1 / 120.0 else (now - last) / 1e9
         last = now
         if (Edge.paces) pace.add(now, mode.name)
         // after a hiccup the motion goes on where it was instead of jumping
+        val rests = waits
         val more = step(min(real, 0.034) / slow, now / 1e9, real)
-        invalidate()
+        // the same picture again would be work for nothing
+        if (!rests || !waits) invalidate()
         if (more) run() else {
             last = 0
             pace.tell(display?.refreshRate ?: 60f)
         }
     }
+
+    /** The card is where it shall be, and only the app under it is not ready yet. */
+    private val waits get() = arrivedAt >= 0 && last / 1e9 - arrivedAt > 0.15 && back.settled && (mode == Mode.OPEN && card.settled || mode == Mode.ROW && rowT.near(0.001, 0.01))
 
     private val pace = Pace()
 

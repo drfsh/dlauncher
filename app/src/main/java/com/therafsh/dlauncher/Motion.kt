@@ -161,6 +161,7 @@ object Motion : Choreographer.FrameCallback {
 
     override fun doFrame(frameTimeNanos: Long) {
         posted = false
+        if (Saver.early(frameTimeNanos, last)) return post()
         val dt = if (last == 0L) 1f / 120f else ((frameTimeNanos - last) / 1e9f).coerceIn(0.0005f, 1f / 15f)
         last = frameTimeNanos
         val sdt = dt / slowmo.coerceAtLeast(0.1f)

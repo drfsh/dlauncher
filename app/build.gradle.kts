@@ -12,8 +12,15 @@ android {
         applicationId = "com.therafsh.dlauncher"
         minSdk = 31
         targetSdk = 35
-        versionCode = 2
-        versionName = "0.2"
+        versionCode = 9
+        versionName = "0.8"
+    }
+
+    buildTypes {
+        release {
+            // Android runs it with less work than a debug build. The same key as ever: debug.keystore in ANDROID_USER_HOME
+            signingConfig = signingConfigs.getByName("debug")
+        }
     }
 
     compileOptions {

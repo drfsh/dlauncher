@@ -1,6 +1,7 @@
 package com.therafsh.dlauncher
 
 import android.app.Activity
+import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
@@ -11,6 +12,7 @@ import android.view.ViewTreeObserver
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.ScrollView
+import android.widget.SeekBar
 import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
@@ -107,6 +109,49 @@ abstract class TablePage : Activity() {
             f.addView(s, at(far, 12f))
             add(f)
         }
+    }
+
+    protected fun Group.slider(title: String, min: Int, max: Int, value: Int, onChange: (Int, Boolean) -> Unit) {
+        val at = value.coerceIn(min, max)
+        val says = text("$at", 17f, secondary, Letters.REGULAR)
+        val bar = SeekBar(this@TablePage).apply {
+            this.max = max - min
+            progress = at - min
+            progressTintList = ColorStateList.valueOf(Ui.BLUE)
+            thumbTintList = ColorStateList.valueOf(Ui.BLUE)
+            contentDescription = title
+            setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+                private var held = false
+                override fun onProgressChanged(s: SeekBar, p: Int, user: Boolean) {
+                    says.text = "${p + min}"
+                    onChange(p + min, !held)
+                }
+                override fun onStartTrackingTouch(s: SeekBar) { held = true }
+                override fun onStopTrackingTouch(s: SeekBar) {
+                    held = false
+                    onChange(s.progress + min, true)
+                }
+            })
+        }
+        // one step at a time, for what a finger on the bar is too large for
+        fun step(sign: String, by: Int) = text(sign, 24f, Ui.BLUE, Letters.REGULAR).apply {
+            gravity = Gravity.CENTER
+            background = pressed()
+            contentDescription = "$title $sign"
+            setOnClickListener { bar.progress += by }
+        }
+        val f = LinearLayout(this@TablePage).apply { orientation = LinearLayout.VERTICAL }
+        f.addView(FrameLayout(this@TablePage).apply {
+            addView(text(title, 17f, label, Letters.REGULAR), at(near, 16f))
+            addView(says, at(far, 16f))
+        }, LinearLayout.LayoutParams(-1, Ui.px(40f)))
+        f.addView(LinearLayout(this@TablePage).apply {
+            gravity = Gravity.CENTER_VERTICAL
+            addView(step("−", -1), LinearLayout.LayoutParams(Ui.px(48f), -1))
+            addView(bar, LinearLayout.LayoutParams(0, -2, 1f))
+            addView(step("+", 1), LinearLayout.LayoutParams(Ui.px(48f), -1))
+        }, LinearLayout.LayoutParams(-1, Ui.px(44f)))
+        add(f)
     }
 
     /** In the middle of a row, [margin] from its [side]. */

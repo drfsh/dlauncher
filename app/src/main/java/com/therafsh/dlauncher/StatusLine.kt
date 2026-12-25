@@ -57,21 +57,30 @@ class StatusLine(c: Context) {
     class Place {
         var time = TIME
         var right = RIGHT
+        /** How large they are, on the left and on the right. */
+        var kl = 1f
         var k = 1f
         var clock = 1f
         var net = 1f
         var cell = 1f
+        /** What is left on the right side then, the battery; only an island that was moved there takes its room. */
+        var some = 1f
 
         /** The island is [w] points wide, its middle at [x]. */
         fun beside(w: Float, x: Float = 201f): Place {
-            val t = Ui.progress(w, 140f, 168f)
-            val far = max(w, 168f) / 2
-            time = Ui.lerp(TIME, (x - far) / 2 + 5.85f, t)
-            right = Ui.lerp(RIGHT, (x + far) / 2 + 192.65f, t)
-            k = Ui.lerp(1f, 0.94f, t)
-            net = 1f - Ui.progress(w, 176f, 196f)
-            cell = 1f - Ui.progress(w, 228f, 246f)
-            clock = 1f - Ui.progress(w, 254f, 272f)
+            // each side has the room that it would have beside an island in the middle which reaches as far
+            val l = w + 2 * (201f - x)
+            val r = w + 2 * (x - 201f)
+            val tl = Ui.progress(l, 140f, 168f)
+            val tr = Ui.progress(r, 140f, 168f)
+            time = Ui.lerp(TIME, (201f - max(l, 168f) / 2) / 2 + 5.85f, tl)
+            right = Ui.lerp(RIGHT, (201f + max(r, 168f) / 2) / 2 + 192.65f, tr)
+            kl = Ui.lerp(1f, 0.94f, tl)
+            k = Ui.lerp(1f, 0.94f, tr)
+            net = 1f - Ui.progress(r, 176f, 196f)
+            cell = 1f - Ui.progress(r, 228f, 246f)
+            some = 1f - Ui.progress(r, 300f, 318f)
+            clock = 1f - Ui.progress(l, 254f, 272f)
             return this
         }
     }
@@ -122,21 +131,22 @@ class StatusLine(c: Context) {
         val all = if (s.quiet) w + 2.667f + MOON else w
         faded(c, a * p.clock, p.time - all / 2 - 2, y - 12, p.time + all / 2 + 2, y + 12) {
             c.translate(p.time, y)
-            c.scale(p.k, p.k)
+            c.scale(p.kl, p.kl)
             clock.draw(c, s.time, -all / 2 - LEAN, 0f, colour(tone))
             if (s.quiet) glyph(c, moon, all / 2 - MOON / 2, 0f, MOON * 24 / 18, colour(tone))
         }
     }
 
     fun timeBox(s: Signs, p: Place, y: Float): RectF {
-        val half = (clock.wide(s.time) + if (s.quiet) 2.667f + MOON else 0f) / 2 * p.k
+        val half = (clock.wide(s.time) + if (s.quiet) 2.667f + MOON else 0f) / 2 * p.kl
         return RectF(p.time - half - 1 - LEAN, y - 8.5f, p.time + half + 1, y + 8.5f)
     }
 
     /** Where the lock screen has no time there is the name of the network. */
     fun carrier(c: Canvas, s: Signs, y: Float, tone: Float, a: Float = 1f, x: Float = TIME) {
         if (s.carrier.isEmpty() || s.plane || a < 0.004f) return
-        val t = TextUtils.ellipsize(s.carrier, name.paint, 104f, TextUtils.TruncateAt.END).toString()
+        // a wide island leaves less room for it
+        val t = TextUtils.ellipsize(s.carrier, name.paint, min(104f, 2 * x - 16), TextUtils.TruncateAt.END).toString()
         name.draw(c, t, x - name.wide(t) / 2, y, colour(tone), a)
     }
 
@@ -154,7 +164,7 @@ class StatusLine(c: Context) {
 
     fun right(c: Canvas, s: Signs, p: Place, y: Float, tone: Float, a: Float = 1f) {
         val all = wide(s, p)
-        faded(c, a, p.right - all / 2 - 2, y - 12, p.right + all / 2 + 2, y + 12) {
+        faded(c, a * p.some, p.right - all / 2 - 2, y - 12, p.right + all / 2 + 2, y + 12) {
             c.translate(p.right, y)
             c.scale(p.k, p.k)
             var x = -all / 2

@@ -68,7 +68,7 @@ object Alert {
         private val button = RectF()
         private val plate = RectF()
         private val path = Path()
-        private val pane: MenuPane? = if (GlassLook.drawable) MenuPane(act.surroundings(), m.width, m.height, dark, veil) else null
+        private val pane: MenuPane? = if (Saver.deepGlass) MenuPane(act.surroundings(), m.width, m.height, dark, veil) else null
         private val frost = Glass(this)
         private val tint = Paint().apply { color = veil }
         private var pressed = -1
@@ -156,7 +156,7 @@ object Alert {
                 plate.set(card)
                 plate.inset(-w * (s - 1f) / 2f, -card.height() * (s - 1f) / 2f)
                 Ui.continuous(plate, Ui.pt(IosSpec.ALERT_CORNER) * s, path)
-                frost.draw(c, path, plate, if (dark) 0xD01C1F26.toInt() else 0xC8F2F5F8.toInt(), a, 0.6f * a)
+                frost.draw(c, path, plate, if (dark) 0xD01C1F26.toInt() else 0xC8F2F5F8.toInt(), a, 0.6f * a, Ui.pt(IosSpec.ALERT_CORNER) * s)
             }
             c.saveLayerAlpha(null, (255 * a).toInt())
             c.scale(s, s, card.centerX(), card.centerY())

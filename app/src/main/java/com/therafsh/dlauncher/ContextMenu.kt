@@ -307,7 +307,7 @@ object ContextMenu {
         private val menu = RectF()
         /** The nearest to the icon is the first. */
         private val rows: List<MenuAction>
-        private val pane: MenuPane? = if (GlassLook.drawable) paneFor() else null
+        private val pane: MenuPane? = if (Saver.deepGlass) paneFor() else null
         private val frost = Glass(this)
         private val plate = RectF()
         private val path = Path()
@@ -502,7 +502,7 @@ object ContextMenu {
                 tint.alpha = (Color.alpha(IosSpec.MENU_BACKDROP) * Ui.clamp01(veil.value)).toInt()
                 c.drawRect(0f, 0f, width.toFloat(), height.toFloat(), tint)
                 Ui.continuous(plate, corner * scale, path)
-                frost.draw(c, path, plate, if (dark) 0xD01C1F26.toInt() else 0xC8F2F5F8.toInt(), q, 0.6f * q)
+                frost.draw(c, path, plate, if (dark) 0xD01C1F26.toInt() else 0xC8F2F5F8.toInt(), q, 0.6f * q, corner * scale)
             }
             if (!gone || open.isRunning) {
                 c.save()
@@ -532,7 +532,7 @@ object ContextMenu {
             if (alpha <= 0.004f || !c.isHardwareAccelerated) return
             val k = max(w / menu.width(), h / menu.height())
             val r = (Ui.pt(IosSpec.MENU_SOFT * (1f - alpha)) - 0.5f) / 0.57735f
-            list.setRenderEffect(if (r < 0.5f) null else RenderEffect.createBlurEffect(r, r, Shader.TileMode.DECAL))
+            list.setRenderEffect(if (r < 0.5f || Saver.noBlur) null else RenderEffect.createBlurEffect(r, r, Shader.TileMode.DECAL))
             list.alpha = alpha
             c.save()
             c.scale(k, k)

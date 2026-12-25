@@ -4,6 +4,7 @@ import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.AppOpsManager
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ApplicationInfo
@@ -15,8 +16,8 @@ import android.provider.Settings
 import android.widget.Toast
 
 /**
- * What the phone has to allow dLauncher. Two of these things Android takes only from a computer: [on] and [off] are the
- * commands for them. Whoever takes a permission back gets back with the same command what dLauncher did with it, for
+ * What the phone has to allow dLauncher. Two of these things Android takes only over adb: [on] and [off] are the
+ * commands for a computer, [grants] are those that dLauncher gives the phone itself once it is paired ([AdbHere]). Whoever takes a permission back gets back with the same command what dLauncher did with it, for
  * without the permission it could not do that itself: a phone with neither its buttons nor our gestures is hard to use.
  */
 object Access {
@@ -27,10 +28,10 @@ object Access {
     private const val POPUPS_BACK = "settings put global heads_up_notifications_enabled 1"
     /**
      * Android's own way to empty the status bar: the apps keep their room for it, and nothing lies over them. No app is
-     * allowed to ask for it, and the phone forgets it when it starts again.
+     * allowed to ask for it, only adb ([BarKeeper], or a computer), and the phone forgets it when it starts again.
      */
-    private const val BAR_OFF = "cmd statusbar send-disable-flag clock system-icons notification-icons"
-    private const val BAR_BACK = "cmd statusbar send-disable-flag none"
+    const val BAR_OFF = "cmd statusbar send-disable-flag clock system-icons notification-icons"
+    const val BAR_BACK = "cmd statusbar send-disable-flag none"
     /** HyperOS's switch "Background autostart" */
     private const val AUTOSTART = 10008
     private const val FALLBACK = "com.android.settings"
@@ -46,16 +47,18 @@ object Access {
     /** The phone's own status bar can be looked at from Android 14 on, and only then ours may take its place. */
     val barPossible get() = Build.VERSION.SDK_INT >= 34
 
-    /** How many of the things are missing that dLauncher cannot do without; for the top bar only while that is on. */
+    /**
+     * How many of the things are missing that dLauncher cannot do without; for the top bar only while that is on. Whose clock stands
+     * there is a matter of taste, with a switch of its own.
+     */
     fun missing(c: Context): Int = listOfNotNull(
         NavKeeper.serviceOn(c),
         NavKeeper.isHome(c),
         given(c, BUTTONS).takeIf { NavKeeper.isXiaomi(c) },
-        given(c, CLOSING),
+        given(c, CLOSING).takeIf { Prefs.closing },
         autostart(c),
-        Notices.granted(c).takeIf { topPossible && Prefs.top },
+        Notices.granted(c).takeIf { topPossible && (Prefs.top || Prefs.island) },
         Settings.System.canWrite(c).takeIf { topPossible && Prefs.top },
-        Gestures.bare.takeIf { barPossible && Prefs.top },
     ).count { !it }
 
     /** Changes when anything on the page about it does. */
@@ -80,12 +83,19 @@ object Access {
 
     fun on(c: Context, permission: String) = shell(listOf("pm grant ${c.packageName} $permission"))
 
-    fun allOn(c: Context) = shell(listOfNotNull(
+    fun allOn(c: Context) = shell(permissions(c) + listOfNotNull(BAR_OFF.takeIf { barPossible && Prefs.top }))
+
+    private fun permissions(c: Context) = listOfNotNull(
         "pm grant ${c.packageName} $BUTTONS",
         "pm grant ${c.packageName} $CLOSING",
         "cmd appops set ${c.packageName} $AUTOSTART allow".takeIf { NavKeeper.isXiaomi(c) },
-        BAR_OFF.takeIf { barPossible && Prefs.top },
-    ))
+    )
+
+    /** What dLauncher tells the phone's own adb when it sets itself up; for the top bar only while that is on. */
+    fun grants(c: Context) = permissions(c) + listOfNotNull(
+        "cmd appops set ${c.packageName} WRITE_SETTINGS allow".takeIf { topPossible && Prefs.top },
+        "cmd notification allow_listener ${Notices.name(c).flattenToShortString()}".takeIf { topPossible && (Prefs.top || Prefs.island) },
+    )
 
     fun barOn() = shell(listOf(BAR_OFF))
 
@@ -142,6 +152,12 @@ object Access {
     /** HyperOS's list of the apps that may start by themselves; the same switch is on the app's own page. */
     fun openAutostart(a: Activity) = open(a, Intent("miui.intent.action.OP_AUTO_START").addCategory(Intent.CATEGORY_DEFAULT),
         Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, us(a)))
+
+    /** The phone's page for wireless debugging, by the way of its tile in Quick Settings; it has no other address. */
+    fun openWireless(a: Activity) = open(a,
+        Intent("android.service.quicksettings.action.QS_TILE_PREFERENCES").setPackage(FALLBACK)
+            .putExtra(Intent.EXTRA_COMPONENT_NAME, ComponentName(FALLBACK, "$FALLBACK.development.qstile.DevelopmentTiles\$WirelessDebugging")),
+        Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS).putExtra(":settings:fragment_args_key", "toggle_adb_wireless"))
 
     fun openDeveloper(a: Activity) = open(a, Intent(if (developer(a)) Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS else Settings.ACTION_DEVICE_INFO_SETTINGS))
 

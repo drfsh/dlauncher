@@ -24,7 +24,7 @@ import android.telecom.TelecomManager
  *
  * Since Android 14 an app may not end another one: killBackgroundProcesses only reaches the caller itself. One way is left. When
  * an app becomes the "debug app" of the developer options the system ends it first, and does not mark it as stopped, which
- * would silence it. That needs a permission that only a computer can give, once:
+ * would silence it. That needs a permission that only adb can give, once, see [SetupService]:
  *
  *     adb shell pm grant com.therafsh.dlauncher android.permission.SET_DEBUG_APP
  */
@@ -34,6 +34,9 @@ object Closer {
     private const val MANAGER = "android.app.IActivityManager"
 
     private val setDebugApp by lazy { Framework.number("L${MANAGER.replace('.', '/')}\$Stub;", "TRANSACTION_setDebugApp") }
+
+    /** The user's choice; without it an app that is thrown away only loses its card. */
+    @Volatile var wanted = true
 
     /** Does an app that is thrown away really end on this phone? */
     fun allowed(c: Context) = c.checkSelfPermission(PERMISSION) == PackageManager.PERMISSION_GRANTED
@@ -49,6 +52,7 @@ object Closer {
                 // the page of our own settings; the launcher and the gestures live in the same app
                 pkg == c.packageName -> am.appTasks.filter { it.taskInfo?.baseIntent?.component?.className == SettingsActivity::class.java.name }
                     .forEach { it.finishAndRemoveTask() }
+                !wanted -> Edge.log("$pkg goes on, closing is off")
                 needed(c, pkg) -> Edge.log("$pkg goes on, the phone needs it")
                 allowed(c) -> {
                     debugApp(pkg)

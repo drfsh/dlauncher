@@ -268,8 +268,9 @@ class NoticePage(private val bar: TopBar, private val host: Curtain) : Sheet {
             val a = Ui.clamp01(signs.x.toFloat())
             c.save()
             c.scale(pt, pt)
-            bar.line.carrier(c, bar.signals.now, bar.mid, 0f, a)
-            bar.line.right(c, bar.signals.now, place.beside(bar.crown.reach, bar.rest.centerX() / pt), bar.mid, 0f, a)
+            bar.beside(place)
+            bar.line.carrier(c, bar.signals.now, bar.mid, 0f, a * place.clock, place.time)
+            bar.line.right(c, bar.signals.now, place, bar.mid, 0f, a)
             c.restore()
         }
         clock(c, y - h)

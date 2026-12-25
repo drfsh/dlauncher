@@ -15,7 +15,7 @@ import android.provider.Settings
 /**
  * HyperOS puts its three buttons back whenever the home app is not Xiaomi's own. While [EdgeService]
  * gives the gestures these buttons are not needed; this hides them again. It needs a permission that
- * only a computer can give, once:
+ * only adb can give, once: from a computer, or from the phone itself ([SetupService]):
  *
  *     adb shell pm grant com.therafsh.dlauncher android.permission.WRITE_SECURE_SETTINGS
  */
@@ -24,6 +24,13 @@ class NavKeeper(private val c: Context) {
     private val writes = ArrayDeque<Long>()
     private var pause = MINUTE
     private var restUntil = 0L
+    /** The user may want to have them all the same. */
+    var wanted = Prefs.noButtons
+        set(v) {
+            if (field == v) return
+            field = v
+            if (!v && isHome()) buttons(c) else apply()
+        }
     private val again = Runnable { apply() }
     private val watch = object : ContentObserver(main) {
         override fun onChange(self: Boolean, uri: Uri?) = apply()
@@ -46,7 +53,7 @@ class NavKeeper(private val c: Context) {
     fun isHome() = isHome(c)
 
     fun apply() {
-        if (!isXiaomi(c) || !allowed(c) || !isHome()) return
+        if (!wanted || !isXiaomi(c) || !allowed(c) || !isHome()) return
         val r = c.contentResolver
         if (Settings.Secure.getInt(r, MODE, -1) == 2 && Settings.Global.getInt(r, FULL, -1) == 1) return
         // Never fight with the system: after eight writes in a minute comes a pause, each one twice as long as
@@ -98,23 +105,26 @@ class NavKeeper(private val c: Context) {
             return on.split(':').any { it.startsWith(c.packageName + "/") }
         }
 
+        /** Switches the gesture service on or off without the phone's page for it; only when [allowed]. */
+        fun service(c: Context, on: Boolean) {
+            if (on == serviceOn(c)) return
+            val others = Settings.Secure.getString(c.contentResolver, LIST).orEmpty().split(':').filter { it.isNotEmpty() && !it.startsWith(c.packageName + "/") }
+            val own = ComponentName(c, EdgeService::class.java).flattenToString()
+            Settings.Secure.putString(c.contentResolver, LIST, (if (on) others + own else others).joinToString(":"))
+        }
+
         /** Off the phone's list and back on it: the cure when Android has cut the service off, see [EdgeService]. */
         fun renew(c: Context) {
             if (!allowed(c) || !serviceOn(c)) return
-            val all = Settings.Secure.getString(c.contentResolver, LIST).split(':')
             Prefs.renewing = true
-            Settings.Secure.putString(c.contentResolver, LIST, all.filter { !it.startsWith(c.packageName + "/") }.joinToString(":"))
+            service(c, false)
             Handler(Looper.getMainLooper()).postDelayed({ putBack(c) }, 800)
         }
 
         /** Also when the launcher starts, in case it was stopped in between. */
         fun putBack(c: Context) {
             if (!Prefs.renewing || !allowed(c)) return
-            if (!serviceOn(c)) {
-                val others = Settings.Secure.getString(c.contentResolver, LIST)
-                val own = ComponentName(c, EdgeService::class.java).flattenToString()
-                Settings.Secure.putString(c.contentResolver, LIST, if (others.isNullOrEmpty()) own else "$others:$own")
-            }
+            service(c, true)
             Prefs.renewing = false
         }
 

@@ -121,7 +121,8 @@ class Backdrop(private val w: Int, private val h: Int, private val work: Handler
     }
 
     fun draw(c: Canvas, m: BackMotion, pt: Float) {
-        val r = m.radius.toFloat()
+        // the springs of the blur go on: the stage waits for them
+        val r = if (Saver.noBlur) 0f else m.radius.toFloat()
         // the blurred layer fades in over the first point of its radius, as in SpringBoard
         if (r < 1f) scene(c, m, false)
         if (r > 0.02f) {
@@ -140,7 +141,8 @@ class Backdrop(private val w: Int, private val h: Int, private val work: Handler
             c.drawRenderNode(soft)
             c.restore()
         }
-        val d = Ios.clamp01(m.dim.x)
+        // what is not blurred has to be darker to stay behind the cards
+        val d = min(0.8, Ios.clamp01(m.dim.x) + if (Saver.noBlur) 0.012 * m.radius else 0.0)
         if (d > 0.002) c.drawColor(Color.argb((d * 255).toInt(), 0, 0, 0))
     }
 

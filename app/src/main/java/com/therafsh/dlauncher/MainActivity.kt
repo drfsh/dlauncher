@@ -3,7 +3,10 @@ package com.therafsh.dlauncher
 import android.app.Activity
 import android.app.WallpaperColors
 import android.app.WallpaperManager
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -11,10 +14,12 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.RectF
 import android.os.Bundle
+import android.os.PowerManager
 import android.view.Choreographer
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
+import android.view.ViewTreeObserver
 import android.view.WindowInsets
 import android.view.WindowInsetsController
 import android.view.WindowManager
@@ -82,7 +87,8 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         Prefs.init(this)
         Ui.init(this)
-        Motion.slowmo = Prefs.slowmo
+        Saver.read(this)
+        Motion.slowmo = Prefs.slowmo * Saver.pace
         IconFactory.init(this)
         stamp = settingsStamp()
 
@@ -90,6 +96,7 @@ class MainActivity : Activity() {
         window.statusBarColor = Color.TRANSPARENT
         window.navigationBarColor = Color.TRANSPARENT
         window.isNavigationBarContrastEnforced = false
+        if (Saver.capped) window.attributes = window.attributes.also { it.preferredRefreshRate = 60f }
         window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING)
         // the phone's own wallpaper is there at once; when the copy of it is ready nobody sees the change
         if (WallpaperCopy.wanted()) window.addFlags(WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER)
@@ -149,18 +156,21 @@ class MainActivity : Activity() {
         }
 
         shots = HomeShots(this, w, h)
-        scene.viewTreeObserver.addOnDrawListener { if (rehearsal?.busy != true) shots.changed() }
+        scene.viewTreeObserver.addOnDrawListener(drawn)
         Gestures.act = this
         NavKeeper.putBack(applicationContext)
         Guard.missing(this, 10_000)
         copy = WallpaperCopy(this)
         copy.start()
+        registerReceiver(power, IntentFilter(PowerManager.ACTION_POWER_SAVE_MODE_CHANGED))
         updateStatusBarIcons()
         showWallpaper(null) {}
         Apps.init(this)
         Apps.addListener(home)
         Apps.reloadAll()
     }
+
+    private val drawn = ViewTreeObserver.OnDrawListener { if (rehearsal?.busy != true) shots.changed() }
 
     /** The wallpaper anew; [taken] is a new picture of the phone's own. */
     fun showWallpaper(taken: Bitmap?, then: () -> Unit) {
@@ -202,7 +212,7 @@ class MainActivity : Activity() {
     /** The first folder, search and menu shall be as smooth as the next ones. */
     private val rehearse: Runnable = object : Runnable {
         override fun run() {
-            if (isDestroyed || Rehearsal.over || rehearsal != null || !resumed) return
+            if (isDestroyed || Rehearsal.over || !Saver.deepGlass || rehearsal != null || !resumed) return
             // it must be covered by our own wallpaper, and in nobody's way
             if (Wallpaper.system || patience-- <= 0) return
             if (!quiet || shots.pulled || Wallpaper.sharp == null || scene.alpha < 1f) {
@@ -263,18 +273,24 @@ class MainActivity : Activity() {
 
     override fun onDestroy() {
         scene.removeCallbacks(refit)
+        // a new one of us gets the same window, and with it these listeners: this one would go on making its pictures
+        scene.viewTreeObserver.removeOnDrawListener(drawn)
+        if (Glass.scene === scene) Glass.scene = null
+        shots.stop()
         copy.stop()
+        unregisterReceiver(power)
         if (Gestures.act === this) Gestures.act = null
         Apps.removeListener(home)
         super.onDestroy()
     }
 
     private fun settingsStamp() =
-        "${Prefs.cols}/${Prefs.rows}/${Prefs.labels}/${Prefs.wallpaperMode}/${Prefs.wallpaperVersion}/${Prefs.sp.getLong("reset", 0)}"
+        "${Prefs.cols}/${Prefs.rows}/${Prefs.labels}/${Prefs.wallpaperMode}/${Prefs.wallpaperVersion}/${Saver.stamp}/${Prefs.sp.getLong("reset", 0)}"
 
     override fun onResume() {
         super.onResume()
-        Motion.slowmo = Prefs.slowmo
+        Saver.read(this)
+        Motion.slowmo = Prefs.slowmo * Saver.pace
         if (settingsStamp() != stamp) {
             if (Prefs.sp.getLong("reset", 0) != Prefs.sp.getLong("resetDone", 0)) {
                 Prefs.sp.edit().putLong("resetDone", Prefs.sp.getLong("reset", 0)).apply()
@@ -299,6 +315,15 @@ class MainActivity : Activity() {
         copy.soon()
     }
 
+    /** The phone's Battery Saver has come or gone. */
+    private val power = object : BroadcastReceiver() {
+        override fun onReceive(c: Context?, i: Intent?) {
+            Saver.look(this@MainActivity)
+            Motion.slowmo = Prefs.slowmo * Saver.pace
+            if (resumed && settingsStamp() != stamp) recreate()
+        }
+    }
+
     override fun onWindowFocusChanged(has: Boolean) {
         super.onWindowFocusChanged(has)
         // the notification shade or a dialog is gone
@@ -317,11 +342,14 @@ class MainActivity : Activity() {
 
     private val give = Give()
     private var giving = false
+    private var given = 0L
     private val giver = Choreographer.FrameCallback { now ->
         giving = false
+        if (Saver.early(now, given)) return@FrameCallback giveOn()
+        given = now
         val size = give.size(now / 1e9 % CLOCK)
         resize(size?.toFloat() ?: 1f)
-        if (size != null) giveOn()
+        if (size != null) giveOn() else given = 0
     }
 
     private fun giveOn() {
@@ -480,10 +508,10 @@ class MainActivity : Activity() {
     private fun applyBlur() {
         val sigma = Ui.pt(max(home.folderView.blur, spotlight.veil * IosSpec.SPOTLIGHT_LIGHT.blur))
         // a folder may be open under Spotlight's last frames, never the other way round
-        val pane: Pane? = if (GlassLook.drawable) spotlight.pane ?: home.folderView.pane else null
+        val pane: Pane? = if (Saver.deepGlass) spotlight.pane ?: home.folderView.pane else null
         stage.cover(when {
             pane != null -> { c, s -> pane.draw(c, s, sigma) }
-            sigma > 0.6f -> { c, s ->
+            sigma > 0.6f && !Saver.noBlur -> { c, s ->
                 val seen = s.faint(sigma)
                 if (seen < 1f) s.sharp(c)
                 if (seen > 0f) s.blurred(c, seen)
@@ -516,6 +544,9 @@ class MainActivity : Activity() {
         home.folderView.isOpen -> IosSpec.FOLDER_BACKDROP
         else -> null
     }
+
+    /** The shade over the home screen where there is no glass: what [Spotlight] and [FolderView] draw then. */
+    fun plainShade() = if (spotlight.isOpen) Ui.withAlpha(Color.BLACK, spotlight.plainShade) else home.folderView.plainShade
 
     private val panes get() = listOfNotNull(spotlight.glass, home.folderView.glass)
 

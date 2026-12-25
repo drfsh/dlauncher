@@ -203,16 +203,16 @@ class ControlPage(private val bar: TopBar, private val host: Curtain) : Sheet {
     override fun draw(c: Canvas) {
         val p = open.x.toFloat().coerceIn(0f, 1.1f)
         // without a picture of the screen nothing can be blurred: then darker
-        val veil = if (host.pic != null) 0.6f else 0.86f
+        val veil = if (host.pic != null) 0.6f else if (Saver.noBlur) 0.94f else 0.86f
         c.drawColor(Color.argb((255 * veil * Ui.clamp01(p)).toInt(), 17, 17, 17))
-        val top = (bar.rest.centerY() / pt + 4.6f)
+        val top = bar.mid + 4.6f
         val row = (top + 67 * Ui.clamp01(p) + over.x.toFloat()) * pt
         val a = Ui.progress(p, 0.25f, 0.45f)
         if (bar.ours) {
             if (!near) {
                 c.save()
                 c.scale(pt, pt)
-                bar.line.header(c, bar.signals.now, place.beside(bar.crown.reach, bar.rest.centerX() / pt), bar.mid + drop, turned, bar.crown.dark * (1 - pale))
+                bar.line.header(c, bar.signals.now, bar.beside(place), bar.mid + drop, turned, bar.crown.dark * (1 - pale))
                 c.restore()
             }
         } else if (a > 0f) {
@@ -250,7 +250,7 @@ class ControlPage(private val bar: TopBar, private val host: Curtain) : Sheet {
         if (back != null) c.drawRect(b.left - 2, b.top - 2, b.right + 2, b.bottom + 2,
             glass.paint(back.shader, b, corner / pt / k, GlassLook.TILE, a, sx = pt * k, sy = pt * k))
         else {
-            fill.color = Color.argb((60 * a).toInt(), 255, 255, 255)
+            fill.color = if (Saver.noBlur) Color.argb((245 * a).toInt(), 62, 62, 66) else Color.argb((60 * a).toInt(), 255, 255, 255)
             c.drawPath(Ui.continuous(b, corner, path), fill)
         }
         val lit = Ui.clamp01(t.lit.x.toFloat())

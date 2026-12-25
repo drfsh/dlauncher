@@ -74,7 +74,7 @@ class Spotlight(private val act: MainActivity) : FrameLayout(act), IconHost {
     /** The keyboard is on its way, so its height from last time counts. */
     private var expecting = false
 
-    val glass = if (GlassLook.drawable) SpotlightPane() else null
+    val glass = if (Saver.deepGlass) SpotlightPane() else null
     /** Plate and field as part of the home screen behind them, for [MainActivity]; null while Spotlight is away. */
     val pane: Pane? get() = if (visibility == View.VISIBLE && Wallpaper.sharp != null) glass else null
 
@@ -295,12 +295,16 @@ class Spotlight(private val act: MainActivity) : FrameLayout(act), IconHost {
         invalidate()
     }
 
+    /** How dark the home screen is behind it without the glass; what is not blurred has to be darker. */
+    val plainShade get() = if (Saver.noBlur) 0.8f else 0.45f
+
     override fun onDraw(c: Canvas) {
         if (pane == null) {
             // no shaders, or no picture of the wallpaper: shade, plate and field as simple layers
-            if (!HomeShots.still) c.drawColor(Ui.withAlpha(Color.BLACK, 0.45f * veil))
+            if (!HomeShots.still) c.drawColor(Ui.withAlpha(Color.BLACK, plainShade * veil))
             Ui.continuous(plate, Ui.pt(IosSpec.PLATE_CORNER), path)
-            plain.color = Ui.withAlpha(Color.WHITE, 0.12f * content)
+            // sharp icons must not show through it
+            plain.color = if (Saver.noBlur) Ui.withAlpha(0xFF3A3A3E.toInt(), 0.96f * content) else Ui.withAlpha(Color.WHITE, 0.12f * content)
             if (!plate.isEmpty) c.drawPath(path, plain)
             path.reset()
             path.addRoundRect(field, field.height() / 2f, field.height() / 2f, Path.Direction.CW)

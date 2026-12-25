@@ -18,6 +18,7 @@ import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.drawable.Drawable
+import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
@@ -52,13 +53,26 @@ class TopBar(val s: EdgeService, private val wm: WindowManager, val w: Int, val 
     val pt = w / 402f
     val high = h / pt
     /** The middle of the bar, points below the edge. */
-    val mid get() = rest.centerY() / pt
+    val mid get() = base.centerY() / pt
     private val main = Handler(Looper.getMainLooper())
 
-    /** The island at rest: as large as on the iPhone, with this phone's camera in its middle. Pixels. */
+    /** Where the iPhone's island would be: as large as there, with this phone's camera in its middle. Pixels. */
+    val base = RectF()
+    /** The island at rest as the user wants it, see [Shape]. */
     val rest = RectF()
-    /** How high the strip is that hears the finger. */
-    val strip: Int
+    /** How high the strip is that hears the finger, and how high it has to be for an island that is lower or larger. */
+    val band: Int
+    var strip = 0
+        private set
+
+    /** The island is there. */
+    var isle = false
+        private set
+    /** Everything else is there: our signs, Control Center, Notification Center and the banners. */
+    var pages = false
+        private set
+    var shape = Shape()
+        private set
 
     init {
         val i = wm.maximumWindowMetrics.windowInsets
@@ -68,9 +82,49 @@ class TopBar(val s: EdgeService, private val wm: WindowManager, val w: Int, val 
         val x = hole?.exactCenterX() ?: (w / 2f)
         // the box of the hole reaches to the edge of the screen: only its lower end says where the camera is
         val y = if (hole == null) TOP * pt + hh / 2 else maxOf(hole.bottom - hole.width() / 2f, hh / 2 + 3 * pt)
-        rest.set(x - ww / 2, y - hh / 2, x + ww / 2, y + hh / 2)
-        strip = maxOf(i.getInsetsIgnoringVisibility(WindowInsets.Type.statusBars()).top, (rest.bottom + 2 * pt).toInt())
+        base.set(x - ww / 2, y - hh / 2, x + ww / 2, y + hh / 2)
+        band = maxOf(i.getInsetsIgnoringVisibility(WindowInsets.Type.statusBars()).top, (base.bottom + 2 * pt).toInt())
+        measure(shape)
     }
+
+    private fun measure(q: Shape) {
+        shape = q
+        val hh = q.h * pt
+        val y = maxOf(base.centerY() + q.y * pt, hh / 2 + pt)
+        rest.set(0f, y - hh / 2, q.w * pt, y + hh / 2)
+        rest.offset(centre(q.w) - rest.centerX(), 0f)
+        strip = if (isle) maxOf(band, (rest.bottom + 2 * pt).toInt()) else band
+    }
+
+    /** Where the middle of the island is when it is [wide] points wide: it stays on the screen. Pixels. */
+    fun centre(wide: Float): Float {
+        val room = minOf(w / 2f, (wide / 2 + EDGE) * pt)
+        return (base.centerX() + shape.x * pt).coerceIn(room, w - room)
+    }
+
+    /** Where the signs stand, beside the island if there is one and it is not below them; [wide]: how wide it is just now, points. */
+    fun beside(p: StatusLine.Place, wide: Float = crown.reach) = if (isle && rest.top < (mid + 9) * pt) p.beside(wide, centre(wide) / pt) else p.beside(0f)
+
+    /** What the settings say. */
+    fun wear(isle: Boolean, pages: Boolean, q: Shape) {
+        val all = pages != this.pages
+        if (isle == this.isle && !all && q == shape) return
+        this.isle = isle
+        this.pages = pages
+        measure(q)
+        if (crown.parent == null) return
+        if (!pages) finish("not wanted any more")
+        resize(crown, strip, !deaf)
+        crown.worn()
+        if (all) bare() else {
+            paint()
+            curtain.invalidateAll()
+        }
+        popups()
+    }
+
+    /** The finger belongs to what is under the strip. */
+    private val deaf get() = guard || !pages
 
     val controls = Controls(s) { curtain.invalidateAll() }
     val player = Player(s) {
@@ -98,7 +152,7 @@ class TopBar(val s: EdgeService, private val wm: WindowManager, val w: Int, val 
     }
 
     fun start() {
-        val rate = s.fastest()
+        val rate = s.wantedRate()
         val g = Gravity.TOP or Gravity.LEFT
         wm.addView(curtain, s.params(w, h, g, false, "curtain").also { it.preferredRefreshRate = rate })
         wm.addView(banner, s.params(w, 1, g, true, "banner").also { it.preferredRefreshRate = rate })
@@ -110,7 +164,18 @@ class TopBar(val s: EdgeService, private val wm: WindowManager, val w: Int, val 
         signals.start()
         Notices.eye = this
         Notices.ask(s)
-        Edge.log("the top bar is there: island $rest strip $strip")
+        crown.worn()
+        Edge.log("the top bar is there: island ${if (isle) rest else "none"} strip $strip")
+    }
+
+    /** [Saver] has changed. */
+    fun saver() {
+        for (v in listOf(curtain, banner)) {
+            val p = v.layoutParams as? WindowManager.LayoutParams ?: continue
+            p.preferredRefreshRate = s.wantedRate()
+            try { wm.updateViewLayout(v, p) } catch (e: Exception) { }
+        }
+        crown.saver()
     }
 
     fun stop() {
@@ -136,7 +201,7 @@ class TopBar(val s: EdgeService, private val wm: WindowManager, val w: Int, val 
         if (guard || was) crown.lock(guard, guard && name, new)
         val p = crown.layoutParams as WindowManager.LayoutParams
         val deaf = WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
-        val flags = if (guard) p.flags or deaf else p.flags and deaf.inv()
+        val flags = if (this.deaf) p.flags or deaf else p.flags and deaf.inv()
         if (flags != p.flags) {
             p.flags = flags
             wm.updateViewLayout(crown, p)
@@ -173,7 +238,7 @@ class TopBar(val s: EdgeService, private val wm: WindowManager, val w: Int, val 
     // ---- the signs beside the island ----------------------------------------------------------------
 
     /** Do our signs stand in the place of the phone's? */
-    val ours get() = s.bare == true
+    val ours get() = pages && s.bare == true
 
     /** The phone's own signs have gone, or they are back. */
     fun bare() {
@@ -188,7 +253,8 @@ class TopBar(val s: EdgeService, private val wm: WindowManager, val w: Int, val 
     private val painter = Runnable {
         val mine = ++painted
         val q = signals.now
-        val p = StatusLine.Place().beside(crown.reach, rest.centerX() / pt)
+        val p = beside(StatusLine.Place())
+        val strip = strip
         s.work.post {
             val all = List(4) { i -> Pic(pen.picture(q, p, w, strip, mid, (i and 1).toFloat(), (i shr 1).toFloat()), w) }
             main.post { if (mine == painted && ours) s.bars(all) }
@@ -234,6 +300,7 @@ class TopBar(val s: EdgeService, private val wm: WindowManager, val w: Int, val 
     }
 
     override fun came(n: Notice, again: Boolean) {
+        if (!pages) return
         if (n.page != null && on) urgent(n)
         else if (on && curtain.page == Curtain.Page.NONE) banner.show(n)
     }
@@ -268,7 +335,7 @@ class TopBar(val s: EdgeService, private val wm: WindowManager, val w: Int, val 
     }
 
     /** The phone's own pop-ups are off just as long as ours come instead. */
-    private fun popups() = if (on && Notices.service != null) Popups.off(s) else Popups.back(s)
+    private fun popups() = if (on && pages && Notices.service != null) Popups.off(s) else Popups.back(s)
 
     // ---- the focus ------------------------------------------------------------------------------------
 
@@ -503,9 +570,9 @@ class TopBar(val s: EdgeService, private val wm: WindowManager, val w: Int, val 
             val from = Rect((r.left * k).toInt() - 1, low, (r.right * k).toInt() + 1, low + 2)
             c.drawBitmap(b, from, Rect(from.left, (r.top * k).toInt() - 1, from.right, low), Paint(Paint.FILTER_BITMAP_FLAG))
         }
-        away(crown.seen)
+        if (isle) away(crown.seen)
         if (ours && page != Curtain.Page.NONE) {
-            val at = StatusLine.Place().beside(crown.reach, rest.centerX() / pt)
+            val at = beside(StatusLine.Place())
             fun large(r: RectF) = RectF(r.left * pt, r.top * pt, r.right * pt, r.bottom * pt)
             away(large(pen.rightBox(signals.now, at, mid)))
             if (page == Curtain.Page.NOTICE) away(large(pen.timeBox(signals.now, at, mid)))
@@ -526,6 +593,8 @@ class TopBar(val s: EdgeService, private val wm: WindowManager, val w: Int, val 
         const val WIDE = 125.5f
         const val HIGH = 36.8f
         const val TOP = 14f
+        /** The island comes no nearer to the edges at the sides, points. */
+        const val EDGE = 4f
 
         /** How long ago, as the iPhone says it. */
         fun ago(c: Context, t: Long): String {
@@ -538,6 +607,15 @@ class TopBar(val s: EdgeService, private val wm: WindowManager, val w: Int, val 
                 else -> DateUtils.formatDateTime(c, t, DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_NO_YEAR or DateUtils.FORMAT_ABBREV_MONTH)
             }
         }
+    }
+}
+
+/** How large the island is, and how far away from the camera its middle is; points. Without anything it is the iPhone's. */
+data class Shape(val w: Float = TopBar.WIDE, val h: Float = TopBar.HIGH, val x: Float = 0f, val y: Float = 0f) {
+    fun put(b: Bundle) = b.putFloatArray("shape", floatArrayOf(w, h, x, y))
+
+    companion object {
+        fun of(b: Bundle) = b.getFloatArray("shape")?.takeIf { it.size == 4 }?.let { Shape(it[0], it[1], it[2], it[3]) } ?: Shape()
     }
 }
 
@@ -593,6 +671,11 @@ class Beat(private val slow: () -> Double, private val step: (Double) -> Boolean
     private var last = 0L
     private var on = false
     private val call: Choreographer.FrameCallback = Choreographer.FrameCallback { t ->
+        if (Saver.early(t, last)) {
+            on = false
+            run()
+            return@FrameCallback
+        }
         // after a picture that came late the motion goes on, it does not jump
         val dt = if (last == 0L) 0.008 else min(0.034, (t - last) / 1e9)
         last = t

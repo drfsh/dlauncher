@@ -29,6 +29,8 @@ class Crown(private val bar: TopBar) : View(bar.s) {
     private val wide = Spr(TopBar.WIDE.toDouble()).tune(0.816, 0.512)
     private val clear = Spr(0.0).tune(1.0, 0.25)
     private val press = Spr(0.0).tune(0.694, 0.85)
+    /** How much of the island itself is there. */
+    private val body = Spr(0.0).tune(0.8, 0.4)
     private val ink = Paint(Paint.ANTI_ALIAS_FLAG)
     private val box = RectF()
     /** Where it is right now, pixels. */
@@ -49,7 +51,7 @@ class Crown(private val bar: TopBar) : View(bar.s) {
     private val named = Spr(0.0).tune(1.0, 0.3)
     private val place = StatusLine.Place()
 
-    private val moving = arrayOf(clear, press, there, black[0], black[1], dot, named)
+    private val moving = arrayOf(clear, press, body, there, black[0], black[1], dot, named)
     private val beat = Beat({ bar.slow }) { dt ->
         time += dt
         wide.step(dt)
@@ -62,20 +64,21 @@ class Crown(private val bar: TopBar) : View(bar.s) {
     private val dance = object : Runnable {
         override fun run() {
             removeCallbacks(this)
-            if (shows != Shows.MUSIC || !bar.player.playing || !bar.on || !isAttachedToWindow) return
-            time += 0.11
+            if (shows != Shows.MUSIC || !bar.player.playing || !bar.on || !isAttachedToWindow || Saver.stillMusic) return
+            time += STEP / 1000.0
             invalidate()
-            postDelayed(this, 110)
+            postDelayed(this, STEP)
         }
     }
 
     private fun show(s: Shows) {
         shows = s
         wide.aim(when (s) {
-            Shows.NOTHING -> TopBar.WIDE
-            Shows.POWER -> 252f
-            Shows.MUSIC -> 212f
-        }.toDouble())
+            Shows.NOTHING -> bar.shape.w
+            // on the iPhone 252 and 212
+            Shows.POWER -> maxOf(bar.shape.w + 126.5f, 200f)
+            Shows.MUSIC -> bar.shape.w + 86.5f
+        }.coerceAtMost(402f - 2 * TopBar.EDGE).toDouble())
         bar.paint()
         clear.aim(if (s == Shows.NOTHING) 0.0 else 1.0)
         if (s != Shows.NOTHING) clear.x = minOf(clear.x, 0.3)
@@ -83,15 +86,39 @@ class Crown(private val bar: TopBar) : View(bar.s) {
         dance.run()
     }
 
+    /** The settings have changed something about the island. */
+    fun worn() {
+        body.aim(if (bar.isle) 1.0 else 0.0)
+        region()
+        if (bar.isle) {
+            show(shows)
+            music()
+        } else show(Shows.NOTHING)
+        told()
+    }
+
+    /** A strip that is higher than the status bar takes the finger only from what is under the island, not from the app beside it. */
+    private fun region() = post {
+        val r = bar.rest
+        rootSurfaceControl?.setTouchableRegion(if (bar.strip <= bar.band) null else Region(0, 0, bar.w, bar.band).also {
+            it.op(Rect(r.left.toInt(), r.top.toInt(), r.right.toInt(), r.bottom.toInt()), Region.Op.UNION)
+        })
+    }
+
     private val over = Runnable { if (shows == Shows.POWER) show(if (bar.player.playing) Shows.MUSIC else Shows.NOTHING) }
 
     /** The cable is in, the battery has [percent]. */
     fun charge(percent: Int) {
-        charge = arrayOf(Words("Charging", 14.5f, Letters.SEMIBOLD, 90 * pt), Words("$percent%", 14.5f, Letters.SEMIBOLD, 60 * pt))
+        if (!bar.isle) return
+        val size = 14.5f * fit
+        charge = arrayOf(Words("Charging", size, Letters.SEMIBOLD, 90 * pt), Words("$percent%", size, Letters.SEMIBOLD, 60 * pt))
         show(Shows.POWER)
         removeCallbacks(over)
         postDelayed(over, 3500)
     }
+
+    /** What it shows is smaller in a lower island. */
+    private val fit get() = (bar.shape.h / TopBar.HIGH).coerceIn(0.55f, 1.2f)
 
     private val quiet = Runnable { if (shows == Shows.MUSIC && !bar.player.playing) show(Shows.NOTHING) }
 
@@ -103,10 +130,16 @@ class Crown(private val bar: TopBar) : View(bar.s) {
         beat.run()
     }
 
+    /** [Saver] has changed. */
+    fun saver() {
+        dance.run()
+        invalidate()
+    }
+
     /** The player says something new. */
     fun music() {
         removeCallbacks(quiet)
-        if (bar.guard) return
+        if (bar.guard || !bar.isle) return
         if (bar.player.playing) {
             if (shows == Shows.NOTHING) show(Shows.MUSIC) else dance.run()
         } else if (shows == Shows.MUSIC) {
@@ -192,7 +225,7 @@ class Crown(private val bar: TopBar) : View(bar.s) {
         val a = Ui.clamp01(there.x.toFloat())
         if (covered || a < 0.004f) return
         val now = bar.signals.now
-        place.beside(wide.x.toFloat(), bar.rest.centerX() / pt)
+        bar.beside(place, wide.x.toFloat())
         val y = bar.mid
         val l = black[0].x.toFloat() * (1 - pale)
         val r = black[1].x.toFloat() * (1 - pale)
@@ -214,24 +247,28 @@ class Crown(private val bar: TopBar) : View(bar.s) {
         if (bar.ducked) return Proof.draw(c, Proof.stripX(width), Proof.STRIP_Y)
         val k = 1f + 0.06f * press.x.toFloat()
         val r = bar.rest
-        val ww = wide.x.toFloat() * pt * (1f + 0.03f * press.x.toFloat())
-        val hh = r.height() * k
+        val there = body.x.toFloat().coerceAtLeast(0f)
+        val ww = wide.x.toFloat() * pt * (1f + 0.03f * press.x.toFloat()) * there
+        val hh = r.height() * k * there
+        val xm = bar.centre(wide.x.toFloat())
         // it cannot leave the screen, nor the strip
         val top = maxOf(0f, r.centerY() - hh / 2)
-        box.set(r.centerX() - ww / 2, top, r.centerX() + ww / 2, minOf(height.toFloat(), top + hh))
+        box.set(xm - ww / 2, top, xm + ww / 2, minOf(height.toFloat(), top + hh))
         signs(c)
+        if (there < 0.01f) return
         ink.color = Color.BLACK
         c.drawRoundRect(box, box.height() / 2, box.height() / 2, ink)
         if (dot.x > 0.004) {
             ink.color = dye
             ink.alpha = (255 * Ui.clamp01(dot.x.toFloat())).toInt()
-            c.drawCircle(r.centerX() + 21 * pt, r.centerY(), 3 * pt, ink)
+            c.drawCircle(xm + minOf(21f, bar.shape.w / 2 - 9) * pt, r.centerY(), 3 * pt * there, ink)
         }
         val a = Ui.clamp01(clear.x.toFloat())
         if (a <= 0f || shows == Shows.NOTHING) return
         c.save()
         c.clipRect(box)
         val y = r.centerY()
+        val pt = pt * fit
         if (shows == Shows.POWER) charge?.let {
             it[0].draw(c, box.left + 15 * pt, y, a)
             it[1].draw(c, box.right - 15 * pt - it[1].wide, y, a, GREEN)
@@ -257,7 +294,7 @@ class Crown(private val bar: TopBar) : View(bar.s) {
             ink.color = Color.WHITE
             ink.alpha = (230 * a).toInt()
             for (i in 0 until 5) {
-                val beatNow = if (bar.player.playing) 0.5 + 0.5 * sin(time * (6.1 + 1.7 * i) + i * 1.9) else 0.0
+                val beatNow = if (!bar.player.playing) 0.0 else if (Saver.stillMusic) 0.7 else 0.5 + 0.5 * sin(time * (6.1 + 1.7 * i) + i * 1.9)
                 val tall = (3.4f + 11f * beatNow.toFloat() * SHAPE[i]) * pt
                 val bx = box.right - (28.5f - i * 4.3f) * pt
                 c.drawRoundRect(bx, y - tall / 2, bx + 2.5f * pt, y + tall / 2, 1.25f * pt, 1.25f * pt, ink)
@@ -382,9 +419,9 @@ class Crown(private val bar: TopBar) : View(bar.s) {
         return true
     }
 
-    private fun page() = if (x0 > bar.rest.right) Curtain.Page.CONTROL else Curtain.Page.NOTICE
+    private fun page() = if (x0 > bar.base.right) Curtain.Page.CONTROL else Curtain.Page.NOTICE
 
-    private fun onIsland(e: MotionEvent) = e.rawX > box.left && e.rawX < box.right && e.rawY < box.bottom + 4 * pt
+    private fun onIsland(e: MotionEvent) = bar.isle && e.rawX > box.left && e.rawX < box.right && e.rawY < box.bottom + 4 * pt
 
     private fun tap(e: MotionEvent) {
         if (onIsland(e)) {
@@ -398,6 +435,8 @@ class Crown(private val bar: TopBar) : View(bar.s) {
     }
 
     private companion object {
+        /** Milliseconds between two pictures of the music's bars. Each one costs the phone some work for as long as the music plays. */
+        const val STEP = 160L
         val GREEN = Color.rgb(48, 209, 88)
         val ORANGE = Color.rgb(255, 146, 48)
         val SHAPE = floatArrayOf(0.6f, 0.9f, 1f, 0.75f, 0.5f)
@@ -415,7 +454,7 @@ class Banner(private val bar: TopBar) : View(bar.s) {
     private var ago = Words("", 13f, Letters.REGULAR, 1f)
     private var tall = 0f
     /** Its upper edge at rest. */
-    private val top = bar.rest.bottom / pt + 8.2f
+    private val top get() = (if (bar.isle) maxOf(bar.rest.bottom, bar.base.bottom) else bar.base.bottom) / pt + 8.2f
 
     private val sx = Spr(1.0)
     private val sy = Spr(1.0)
@@ -435,7 +474,7 @@ class Banner(private val bar: TopBar) : View(bar.s) {
     private val beat = Beat({ bar.slow }) { dt ->
         if (Edge.paces) pace.add(System.nanoTime(), "BANNER")
         for (q in arrayOf(sx, sy, mid, seen, fog)) q.step(dt)
-        val r = (fog.x.toFloat() * pt - 0.5f) / 0.57735f
+        val r = if (Saver.noBlur) 0f else (fog.x.toFloat() * pt - 0.5f) / 0.57735f
         setRenderEffect(if (r > 0.6f) RenderEffect.createBlurEffect(r, r, Shader.TileMode.DECAL) else null)
         invalidate()
         if (out && seen.x < 0.01) {
@@ -536,6 +575,11 @@ class Banner(private val bar: TopBar) : View(bar.s) {
 
     /** The app goes on under the glass: a new picture of it from time to time. */
     private fun look(mine: Int, done: (() -> Unit)? = null) {
+        if (Saver.noBlur) {
+            back = null
+            done?.invoke()
+            return
+        }
         val hh = ((top + 77.5f + 40) * pt).toInt()
         bar.s.shootUnder { q ->
             if (mine != asked) return@shootUnder

@@ -132,7 +132,8 @@ class Curtain(private val bar: TopBar) : FrameLayout(bar.s) {
         since = 0.0
         bar.resize(this, bar.h, true)
         visibility = VISIBLE
-        if (bar.s.secret) return
+        // without a picture the page is only darker, see ControlPage
+        if (bar.s.secret || Saver.noBlur) return
         bar.s.shootDisplay(p) { q ->
             if (q == null || mine != asked) return@shootDisplay
             pic = q

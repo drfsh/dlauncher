@@ -46,9 +46,16 @@ class HomeShots(private val act: MainActivity, private val w: Int, private val h
     var pulled = false
     private val soon = Runnable { take() }
 
+    private var over = false
+
+    fun stop() {
+        over = true
+        main.removeCallbacks(soon)
+    }
+
     /** Something on the home screen looks different now. */
     fun changed(wait: Long = if (act.isFront) 300 else 900) {
-        if (pulled) return
+        if (pulled || over) return
         version++
         main.removeCallbacks(soon)
         main.postDelayed(soon, wait)
@@ -87,13 +94,18 @@ class HomeShots(private val act: MainActivity, private val w: Int, private val h
     fun take() {
         main.removeCallbacks(soon)
         val home = act.home
-        if (!Gestures.on || home.editing || home.dnd.active) return
+        if (over || !Gestures.on || home.editing || home.dnd.active) return
         act.layoutNow(w, h)
         if (home.width == 0) return
         taken = version
         busy++
         val veil = act.veil()
         val under = when {
+            // not blurred it has to be as sharp as the live one
+            veil != null && Saver.noBlur -> record(w, h) {
+                act.drawUnder(it, true)
+                it.drawColor(act.plainShade())
+            }
             veil != null -> record(w / LOW, h / LOW) {
                 it.scale(1f / LOW, 1f / LOW)
                 act.drawUnder(it, true)
@@ -106,8 +118,10 @@ class HomeShots(private val act: MainActivity, private val w: Int, private val h
         val empty = record(w, h, noArt = true) { act.drawFront(it) }
         val spots = home.spots()
         val calm = home.calm
+        val flat = Saver.noBlur
+        val shade = act.plainShade()
         exec.execute {
-            val u = if (under == null) null else if (veil == null) hard(under) else soft(under, veil, pane)
+            val u = if (under == null) null else if (veil == null || flat) hard(under) else soft(under, veil, pane, shade)
             val f = hard(front)
             val e = hard(empty)
             main.post {
@@ -129,16 +143,16 @@ class HomeShots(private val act: MainActivity, private val w: Int, private val h
     }
 
     /** The home screen behind a folder or Spotlight: toned, blurred and shaded, small; or with the glass that belongs in it. */
-    private fun soft(p: Picture, m: IosSpec.Material, pane: Pane?): Bitmap {
+    private fun soft(p: Picture, m: IosSpec.Material, pane: Pane?, plain: Int): Bitmap {
         val raw = Bitmap.createBitmap(p, p.width, p.height, Bitmap.Config.ARGB_8888)
-        val b = Wallpaper.blur(if (m.lum != null) Wallpaper.tone(raw, m) else raw, Ui.pt(m.blur) / LOW)
-        if (pane != null && GlassLook.drawable) {
+        val b = Wallpaper.blur(if (m.lum != null && pane != null) Wallpaper.tone(raw, m) else raw, Ui.pt(m.blur) / LOW)
+        if (pane != null && Saver.deepGlass) {
             val full = Picture()
             full.beginRecording(w, h).drawRect(0f, 0f, w.toFloat(), h.toFloat(), pane.paint(b, w, h))
             full.endRecording()
             return hard(full)
         }
-        Canvas(b).drawColor(m.tint)
+        Canvas(b).drawColor(plain)
         return b.copy(Bitmap.Config.HARDWARE, false)
     }
 
